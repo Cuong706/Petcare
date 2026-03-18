@@ -1,0 +1,222 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Đặt lịch hẹn mới";
+}
+@model PetCare.Models.Appointment
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-calendar-plus me-2"></i>Đặt lịch hẹn mới</h2>
+        <a href="@Url.Action("Index", "Appointment")" class="btn btn-petcare">
+            <i class="fas fa-arrow-left me-2"></i>Quay lại
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-calendar-check me-2"></i>Thông tin lịch hẹn</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post" id="appointmentForm">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="CustomerId" class="form-label fw-bold">
+                                        <i class="fas fa-user me-2 text-primary"></i>Khách hàng
+                                    </label>
+                                    <select asp-for="CustomerId" class="form-select" id="customerSelect" required>
+                                        <option value="">-- Chọn khách hàng --</option>
+                                        @foreach (var customer in ViewBag.Customers)
+                                        {
+                                            <option value="@customer.Value">@customer.Text</option>
+                                        }
+                                    </select>
+                                    <span asp-validation-for="CustomerId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="PetId" class="form-label fw-bold">
+                                        <i class="fas fa-paw me-2 text-success"></i>Thú cưng
+                                    </label>
+                                    <select asp-for="PetId" class="form-select" id="petSelect" required disabled>
+                                        <option value="">-- Chọn thú cưng --</option>
+                                    </select>
+                                    <span asp-validation-for="PetId" class="text-danger"></span>
+                                    <small class="text-muted" id="petHint">Vui lòng chọn khách hàng trước</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="ServiceId" class="form-label fw-bold">
+                                        <i class="fas fa-concierge-bell me-2 text-warning"></i>Dịch vụ
+                                    </label>
+                                    <select asp-for="ServiceId" class="form-select" id="serviceSelect" required>
+                                        <option value="">-- Chọn dịch vụ --</option>
+                                        @foreach (var service in ViewBag.Services)
+                                        {
+                                            <option value="@service.Value" data-price="@service.Value">@service.Text</option>
+                                        }
+                                    </select>
+                                    <span asp-validation-for="ServiceId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold text-muted">Giá dịch vụ</label>
+                                    <div class="form-control bg-light" id="servicePrice">
+                                        <span class="text-muted">--</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="AppointmentDate" class="form-label fw-bold">
+                                        <i class="fas fa-calendar me-2 text-info"></i>Ngày hẹn
+                                    </label>
+                                    <input asp-for="AppointmentDate" type="date" class="form-control" required
+                                           min="@DateTime.Now.ToString("yyyy-MM-dd")" id="dateSelect">
+                                        <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="AppointmentDate" class="form-label fw-bold">
+                                            <i class="fas fa-clock me-2 text-info"></i>Giờ hẹn
+                                        </label>
+                                        <select name="AppointmentTime" class="form-select" required id="timeSelect">
+                                            <option value="">-- Chọn giờ --</option>
+                                            <option value="08:00">08:00</option>
+                                            <option value="09:00">09:00</option>
+                                            <option value="10:00">10:00</option>
+                                            <option value="11:00">11:00</option>
+                                            <option value="13:00">13:00</option>
+                                            <option value="14:00">14:00</option>
+                                            <option value="15:00">15:00</option>
+                                            <option value="16:00">16:00</option>
+                                            <option value="17:00">17:00</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="form-group">
+                                    <label asp-for="Notes" class="form-label fw-bold">
+                                        <i class="fas fa-sticky-note me-2 text-secondary"></i>Ghi chú
+                                    </label>
+                                    <textarea asp-for="Notes" class="form-control" rows="3"
+                                              placeholder="Ghi chú về triệu chứng, yêu cầu đặc biệt..."></textarea>
+                                    <span asp-validation-for="Notes" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-info">
+                                <h6><i class="fas fa-info-circle me-2"></i>Lưu ý</h6>
+                                <ul class="mb-0">
+                                    <li>Giờ làm việc: 08:00 - 17:00 (Nghỉ trưa 11:00 - 13:00)</li>
+                                    <li>Vui lòng đến trước 15 phút để làm thủ tục</li>
+                                    <li>Mỗi khung giờ chỉ nhận tối đa 3 lịch hẹn</li>
+                                </ul>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="submit" class="btn btn-petcare px-4">
+                                    <i class="fas fa-save me-2"></i>Đặt lịch
+                                </button>
+                                <button type="reset" class="btn btn-outline-secondary">
+                                    <i class="fas fa-redo me-2"></i>Nhập lại
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+        <script>
+            // Load pets khi chọn customer
+            document.getElementById('customerSelect').addEventListener('change', function() {
+                const customerId = this.value;
+                const petSelect = document.getElementById('petSelect');
+                const petHint = document.getElementById('petHint');
+            
+                if (!customerId) {
+                    petSelect.innerHTML = '<option value="">-- Chọn thú cưng --</option>';
+                    petSelect.disabled = true;
+                    petHint.textContent = 'Vui lòng chọn khách hàng trước';
+                    return;
+                }
+
+                // Gọi API lấy danh sách pet của customer
+                fetch(`/Appointment/GetPetsByCustomer?customerId=${customerId}`)
+                    .then(response => response.json())
+                    .then(pets => {
+                        petSelect.innerHTML = '<option value="">-- Chọn thú cưng --</option>';
+                        pets.forEach(pet => {
+                            petSelect.innerHTML += `<option value="${pet.petId}">${pet.name} (${pet.type} - ${pet.breed})</option>`;
+                        });
+                        petSelect.disabled = false;
+                        petHint.textContent = `Có ${pets.length} thú cưng`;
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        petHint.textContent = 'Lỗi khi tải danh sách thú cưng';
+                    });
+            });
+
+            // Hiển thị giá khi chọn dịch vụ
+            document.getElementById('serviceSelect').addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+                const priceDiv = document.getElementById('servicePrice');
+            
+                if (this.value) {
+                    // Lấy text và tách phần giá
+                    const text = selectedOption.text;
+                    const priceMatch = text.match(/(\d[\d.,]*)\s*đ/);
+                    if (priceMatch) {
+                        priceDiv.innerHTML = `<span class="text-success fw-bold fs-5">${priceMatch[1]} đ</span>`;
+                    }
+                } else {
+                    priceDiv.innerHTML = '<span class="text-muted">--</span>';
+                }
+            });
+
+            // Validate ngày giờ
+            document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+                const date = document.getElementById('dateSelect').value;
+                const time = document.getElementById('timeSelect').value;
+            
+                if (!date || !time) {
+                    e.preventDefault();
+                    alert('Vui lòng chọn đầy đủ ngày và giờ!');
+                    return false;
+                }
+
+                // Kiểm tra ngày không được là quá khứ
+                const selectedDateTime = new Date(date + 'T' + time);
+                const now = new Date();
+            
+                if (selectedDateTime < now) {
+                    e.preventDefault();
+                    alert('Không thể đặt lịch trong quá khứ!');
+                    return false;
+                }
+
+                return true;
+            });
+        </script>
+    }

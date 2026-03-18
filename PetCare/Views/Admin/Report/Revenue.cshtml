@@ -1,0 +1,228 @@
+﻿@model List<PetCare.Models.ViewModels.MonthlyRevenueViewModel>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Báo cáo doanh thu theo tháng";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-chart-line me-2"></i>Báo cáo doanh thu theo tháng</h2>
+        <div>
+            <a href="@Url.Action("Dashboard", "Report")" class="btn btn-outline-secondary me-2">
+                <i class="fas fa-arrow-left me-2"></i>Quay lại
+            </a>
+            <a href="@Url.Action("PopularServices", "Report")" class="btn btn-success">
+                <i class="fas fa-star me-2"></i>Dịch vụ phổ biến
+            </a>
+        </div>
+    </div>
+
+    <!-- Chọn năm -->
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3 align-items-center">
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Chọn năm</label>
+                    <select name="year" class="form-select" onchange="this.form.submit()">
+                        @foreach (var year in ViewBag.AvailableYears)
+                        {
+                            <option value="@year" selected="@(year == ViewBag.SelectedYear)">@year</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-9 text-md-end">
+                    <div class="mt-4">
+                        <span class="badge bg-success fs-6 me-2">
+                            <i class="fas fa-money-bill-wave me-1"></i>
+                            Tổng doanh thu: @ViewBag.TotalYearRevenue.ToString("N0") đ
+                        </span>
+                        <span class="badge bg-primary fs-6">
+                            <i class="fas fa-calendar-check me-1"></i>
+                            Tổng lịch hẹn: @ViewBag.TotalYearAppointments
+                        </span>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- So sánh với năm trước -->
+    @if (ViewBag.LastYearRevenue > 0)
+    {
+        <div class="alert @(ViewBag.RevenueGrowth >= 0 ? "alert-success" : "alert-danger") mb-4">
+            <i class="fas @(ViewBag.RevenueGrowth >= 0 ? "fa-arrow-up" : "fa-arrow-down") me-2"></i>
+            <strong>So sánh với năm @(ViewBag.SelectedYear - 1):</strong>
+            Doanh thu năm trước: @ViewBag.LastYearRevenue.ToString("N0") đ |
+            @(ViewBag.RevenueGrowth >= 0 ? "Tăng" : "Giảm") 
+            <strong>@Math.Abs(ViewBag.RevenueGrowth).ToString("F1")%</strong>
+        </div>
+    }
+
+    <div class="row">
+        <!-- Biểu đồ -->
+        <div class="col-md-8">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Biểu đồ doanh thu theo tháng</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="monthlyRevenueChart" height="400"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thống kê nhanh -->
+        <div class="col-md-4">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-trophy me-2"></i>Thống kê nổi bật</h5>
+                </div>
+                <div class="card-body">
+                    @{
+                        var bestMonth = Model.OrderByDescending(m => m.TotalRevenue).FirstOrDefault();
+                        var worstMonth = Model.Where(m => m.TotalRevenue > 0).OrderBy(m => m.TotalRevenue).FirstOrDefault();
+                        var avgRevenue = Model.Average(m => m.TotalRevenue);
+                    }
+
+                    @if (bestMonth != null && bestMonth.TotalRevenue > 0)
+                    {
+                        <div class="mb-3 p-3 bg-success bg-opacity-10 rounded">
+                            <small class="text-muted">Tháng doanh thu cao nhất</small>
+                            <h5 class="text-success mb-0">@bestMonth.MonthName</h5>
+                            <strong>@bestMonth.TotalRevenue.ToString("N0") đ</strong>
+                            <small>(@bestMonth.TotalAppointments lịch hẹn)</small>
+                        </div>
+                    }
+
+                    @if (worstMonth != null)
+                    {
+                        <div class="mb-3 p-3 bg-warning bg-opacity-10 rounded">
+                            <small class="text-muted">Tháng doanh thu thấp nhất (có dữ liệu)</small>
+                            <h5 class="text-warning mb-0">@worstMonth.MonthName</h5>
+                            <strong>@worstMonth.TotalRevenue.ToString("N0") đ</strong>
+                            <small>(@worstMonth.TotalAppointments lịch hẹn)</small>
+                        </div>
+                    }
+
+                    <div class="p-3 bg-info bg-opacity-10 rounded">
+                        <small class="text-muted">Trung bình doanh thu/tháng</small>
+                        <h5 class="text-info mb-0">@avgRevenue.ToString("N0") đ</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bảng chi tiết -->
+    <div class="card shadow">
+        <div class="card-header bg-white">
+            <h5 class="mb-0"><i class="fas fa-table me-2"></i>Chi tiết doanh thu theo tháng</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Tháng</th>
+                            <th class="text-end">Số lịch hẹn</th>
+                            <th class="text-end">Doanh thu</th>
+                            <th class="text-end">TB/lịch hẹn</th>
+                            <th>Tỷ trọng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            var percentage = ViewBag.TotalYearRevenue > 0 
+                                ? (item.TotalRevenue / ViewBag.TotalYearRevenue * 100) 
+                                : 0;
+
+                            <tr class="@(item.TotalRevenue > 0 ? "" : "table-light text-muted")">
+                                <td><strong>@item.MonthName</strong></td>
+                                <td class="text-end">@item.TotalAppointments</td>
+                                <td class="text-end">
+                                    <span class="fw-bold text-success">@item.TotalRevenue.ToString("N0") đ</span>
+                                </td>
+                                <td class="text-end">@item.AverageRevenuePerAppointment.ToString("N0") đ</td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar @(percentage > 50 ? "bg-success" : percentage > 20 ? "bg-info" : "bg-secondary")" 
+                                             role="progressbar" 
+                                             style="width: @percentage%"
+                                             aria-valuenow="@percentage" 
+                                             aria-valuemin="0" 
+                                             aria-valuemax="100">
+                                            @percentage.ToString("F1")%
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot class="table-group-divider">
+                        <tr class="table-primary fw-bold">
+                            <td>TỔNG CỘNG</td>
+                            <td class="text-end">@ViewBag.TotalYearAppointments</td>
+                            <td class="text-end">@ViewBag.TotalYearRevenue.ToString("N0") đ</td>
+                            <td class="text-end">
+                                @(ViewBag.TotalYearAppointments > 0 
+                                    ? (ViewBag.TotalYearRevenue / ViewBag.TotalYearAppointments).ToString("N0") 
+                                    : "0") đ
+                            </td>
+                            <td>100%</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const monthlyData = @Html.Raw(Json.Serialize(Model));
+
+        const ctx = document.getElementById('monthlyRevenueChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: monthlyData.map(d => d.monthName),
+                datasets: [{
+                    label: 'Doanh thu (VNĐ)',
+                    data: monthlyData.map(d => d.totalRevenue),
+                    backgroundColor: monthlyData.map(d => d.totalRevenue > 0 ? 'rgba(52, 152, 219, 0.8)' : 'rgba(200, 200, 200, 0.3)'),
+                    borderColor: monthlyData.map(d => d.totalRevenue > 0 ? 'rgba(52, 152, 219, 1)' : 'rgba(200, 200, 200, 0.5)'),
+                    borderWidth: 2,
+                    borderRadius: 5
+                }, {
+                    label: 'Số lịch hẹn',
+                    data: monthlyData.map(d => d.totalAppointments),
+                    type: 'line',
+                    borderColor: 'rgba(231, 76, 60, 1)',
+                    backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                    borderWidth: 2,
+                    pointRadius: 4,
+                    pointBackgroundColor: 'rgba(231, 76, 60, 1)',
+                    yAxisID: 'y1'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) { return value.toLocaleString(); }
+                        }
+                    },
+                    y1: {
+                        position: 'right',
+                        beginAtZero: true,
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,199 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Tổng quan báo cáo";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-chart-line me-2"></i>Tổng quan báo cáo</h2>
+        <div>
+            <a href="@Url.Action("Revenue", "Report")" class="btn btn-petcare me-2">
+                <i class="fas fa-dollar-sign me-2"></i>Doanh thu chi tiết
+            </a>
+            <a href="@Url.Action("PopularServices", "Report")" class="btn btn-success">
+                <i class="fas fa-star me-2"></i>Dịch vụ phổ biến
+            </a>
+        </div>
+    </div>
+
+    <!-- Thống kê tổng quan -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stat-card bg-success-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@ViewBag.TotalRevenue.ToString("N0") đ</h3>
+                        <p class="mb-0">Tổng doanh thu</p>
+                    </div>
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card bg-primary-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@ViewBag.MonthlyRevenue.ToString("N0") đ</h3>
+                        <p class="mb-0">Doanh thu tháng này</p>
+                    </div>
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card bg-warning-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@ViewBag.TodayAppointments</h3>
+                        <p class="mb-0">Lịch hẹn hôm nay</p>
+                    </div>
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card bg-info-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@ViewBag.TotalCustomers</h3>
+                        <p class="mb-0">Tổng khách hàng</p>
+                    </div>
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stat-card bg-secondary-gradient" style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@ViewBag.TotalPets</h3>
+                        <p class="mb-0">Tổng thú cưng</p>
+                    </div>
+                    <i class="fas fa-paw"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card bg-danger-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@ViewBag.TotalServices</h3>
+                        <p class="mb-0">Dịch vụ đang cung cấp</p>
+                    </div>
+                    <i class="fas fa-concierge-bell"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="stat-card bg-purple-gradient" style="background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">Dịch vụ hot tháng này</h5>
+                        <h3 class="mb-0">@ViewBag.TopServiceName</h3>
+                        <small>@ViewBag.TopServiceCount lượt đặt</small>
+                    </div>
+                    <i class="fas fa-fire"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biểu đồ doanh thu -->
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Doanh thu 6 tháng gần nhất</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="revenueChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Truy cập nhanh</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Revenue", "Report")" class="btn btn-outline-primary">
+                            <i class="fas fa-chart-line me-2"></i>Báo cáo doanh thu theo tháng
+                        </a>
+                        <a href="@Url.Action("PopularServices", "Report")" class="btn btn-outline-success">
+                            <i class="fas fa-star me-2"></i>Thống kê dịch vụ phổ biến
+                        </a>
+                        <a href="@Url.Action("Index", "Appointment")" class="btn btn-outline-info">
+                            <i class="fas fa-calendar me-2"></i>Quản lý lịch hẹn
+                        </a>
+                        <a href="@Url.Action("Index", "Service")" class="btn btn-outline-warning">
+                            <i class="fas fa-concierge-bell me-2"></i>Quản lý dịch vụ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Dữ liệu cho biểu đồ
+        const chartData = @Html.Raw(Json.Serialize(ViewBag.RevenueChartData));
+
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: chartData.map(d => d.label),
+                datasets: [{
+                    label: 'Doanh thu (VNĐ)',
+                    data: chartData.map(d => d.value),
+                    backgroundColor: 'rgba(52, 152, 219, 0.8)',
+                    borderColor: 'rgba(52, 152, 219, 1)',
+                    borderWidth: 2,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return 'Doanh thu: ' + new Intl.NumberFormat('vi-VN').format(context.parsed.y) + ' đ';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return new Intl.NumberFormat('vi-VN').format(value);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}
+
+<style>
+    .bg-purple-gradient {
+        background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+    }
+    .bg-secondary-gradient {
+        background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    }
+</style>

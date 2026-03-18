@@ -1,0 +1,127 @@
+@model Appointment
+@{
+    ViewData["Title"] = "Đặt lịch hẹn";
+    Layout = "_ClientLayout";
+}
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-calendar-plus me-2"></i>Đặt lịch hẹn mới
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-action="BookAppointment" asp-controller="Client">
+                        @Html.AntiForgeryToken()
+
+                        <!-- Pet Selection -->
+                        <div class="mb-3">
+                            <label for="petSelect" class="form-label fw-bold">Chọn thú cưng</label>
+                            <select id="petSelect" asp-for="PetId" class="form-select" required>
+                                <option value="">-- Chọn thú cưng --</option>
+                                @if (ViewBag.Pets != null)
+                                {
+                                    @foreach (var pet in ViewBag.Pets)
+                                    {
+                                        <option value="@pet.PetId">@pet.Name (@pet.Type)</option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="PetId" class="text-danger small"></span>
+                            <small class="text-muted">
+                                Nếu không thấy thú cưng của bạn, hãy <a href="@Url.Action("AddPet", "Client")">thêm thú cưng</a> trước
+                            </small>
+                        </div>
+
+                        <!-- Service Selection -->
+                        <div class="mb-3">
+                            <label for="serviceSelect" class="form-label fw-bold">Chọn dịch vụ</label>
+                            <select id="serviceSelect" asp-for="ServiceId" class="form-select" required onchange="updateServiceInfo()">
+                                <option value="">-- Chọn dịch vụ --</option>
+                                @if (ViewBag.Services != null)
+                                {
+                                    @foreach (var service in ViewBag.Services)
+                                    {
+                                        <option value="@service.Id" data-price="@service.Price" data-duration="@service.Duration">
+                                            @service.Name
+                                        </option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="ServiceId" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Service Info -->
+                        <div id="serviceInfo" class="alert alert-info" style="display:none;">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <small><strong>Giá:</strong> <span id="servicePrice">0</span> đ</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <small><strong>Thời lượng:</strong> <span id="serviceDuration">0</span> phút</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Appointment Date -->
+                        <div class="mb-3">
+                            <label asp-for="AppointmentDate" class="form-label fw-bold"></label>
+                            <input asp-for="AppointmentDate" type="datetime-local" class="form-control" required />
+                            <span asp-validation-for="AppointmentDate" class="text-danger small"></span>
+                            <small class="text-muted">Chọn ngày và giờ hẹn</small>
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="mb-3">
+                            <label asp-for="Notes" class="form-label fw-bold"></label>
+                            <textarea asp-for="Notes" class="form-control" rows="4" placeholder="Ghi chú thêm (tùy chọn)..."></textarea>
+                            <small class="text-muted">Ví dụ: Thông tin thêm về tình trạng sức khỏe, dị ứng, tính tình của thú cưng...</small>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-check me-2"></i>Đặt lịch
+                            </button>
+                            <a href="@Url.Action("MyAppointments", "Client")" class="btn btn-secondary">
+                                <i class="fas fa-times me-2"></i>Hủy
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateServiceInfo() {
+        const select = document.getElementById('serviceSelect');
+        const option = select.options[select.selectedIndex];
+        const price = option.dataset.price || 0;
+        const duration = option.dataset.duration || 0;
+        const info = document.getElementById('serviceInfo');
+
+        if (select.value) {
+            document.getElementById('servicePrice').textContent = parseInt(price).toLocaleString('vi-VN');
+            document.getElementById('serviceDuration').textContent = duration;
+            info.style.display = 'block';
+        } else {
+            info.style.display = 'none';
+        }
+    }
+
+    // Set minimum date to today
+    document.addEventListener('DOMContentLoaded', function () {
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        document.querySelector('input[asp-for="AppointmentDate"]').min = now.toISOString().slice(0, 16);
+    });
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,193 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý thú cưng";
+}
+@model List<PetCare.Models.Pet>
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-paw me-2"></i>Quản lý thú cưng</h2>
+        <a href="@Url.Action("Create", "Pet")" class="btn btn-petcare">
+            <i class="fas fa-plus me-2"></i>Thêm thú cưng
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Thống kê -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stat-card bg-primary-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@Model.Count</h3>
+                        <p class="mb-0">Tổng thú cưng</p>
+                    </div>
+                    <i class="fas fa-paw"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card bg-success-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@Model.Count(p => p.Type == "Chó")</h3>
+                        <p class="mb-0">Chó</p>
+                    </div>
+                    <i class="fas fa-dog"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card bg-warning-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@Model.Count(p => p.Type == "Mèo")</h3>
+                        <p class="mb-0">Mèo</p>
+                    </div>
+                    <i class="fas fa-cat"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card bg-danger-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@Model.Count(p => p.Type != "Chó" && p.Type != "Mèo")</h3>
+                        <p class="mb-0">Khác</p>
+                    </div>
+                    <i class="fas fa-dove"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bảng danh sách -->
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Hình ảnh</th>
+                            <th>Tên thú cưng</th>
+                            <th>Loại/Giống</th>
+                            <th>Tuổi</th>
+                            <th>Cân nặng</th>
+                            <th>Tình trạng</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var pet in Model)
+                        {
+                            <tr>
+                                <td>@pet.PetId</td>
+                                <td>
+                                    <img src="@pet.ImageUrl" alt="@pet.Name"
+                                         style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                                </td>
+                                <td>
+                                    <div class="fw-bold">@pet.Name</div>
+                                    <small class="text-muted">@pet.Gender</small>
+                                </td>
+                                <td>
+                                    <div class="fw-bold">@pet.Type</div>
+                                    <small class="text-muted">@pet.Breed</small>
+                                </td>
+                                <td>@(pet.Age.HasValue ? pet.Age.Value.ToString() : "-") tuổi</td>
+                                <td>@(pet.Weight.HasValue ? pet.Weight.Value.ToString("0.0") : "-") kg</td>
+                                <td>
+                                    @if (pet.HealthStatus == "Tuyệt vời" || pet.HealthStatus == "Tốt")
+                                    {
+                                        <span class="badge bg-success">@pet.HealthStatus</span>
+                                    }
+                                    else if (pet.HealthStatus == "Bình thường")
+                                    {
+                                        <span class="badge bg-warning">@pet.HealthStatus</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">@pet.HealthStatus</span>
+                                    }
+                                </td>
+                                <td class="action-buttons">
+                                    <a href="@Url.Action("Details", "Pet", new { id = pet.PetId })"
+                                       class="btn btn-sm btn-info" title="Chi tiết">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="@Url.Action("Edit", "Pet", new { id = pet.PetId })"
+                                       class="btn btn-sm btn-warning" title="Sửa">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="@Url.Action("Delete", "Pet", new { id = pet.PetId })"
+                                       class="btn btn-sm btn-danger" title="Xóa"
+                                       onclick="return confirmDelete('@pet.Name')">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <!-- Thêm vào cuối Views/Pet/Index.cshtml, trước khi đóng </div> -->
+                @section Scripts {
+                    <script>
+                        // Xác nhận xóa
+                        function confirmDelete(name) {
+                            return confirm(`Bạn có chắc chắn muốn xóa thú cưng "${name}"?`);
+                        }
+
+                        // Xử lý hình ảnh lỗi
+                        document.addEventListener('DOMContentLoaded', function() {
+                            // Xử lý ảnh lỗi
+                            const images = document.querySelectorAll('img[src]');
+                            images.forEach(img => {
+                                img.addEventListener('error', function() {
+                                    this.src = '/images/pets/default-pet.jpg';
+                                });
+                            });
+
+                            // Thêm hiệu ứng cho các hàng trong bảng
+                            const tableRows = document.querySelectorAll('tbody tr');
+                            tableRows.forEach((row, index) => {
+                                row.style.animationDelay = `${index * 0.1}s`;
+                                row.classList.add('animate__animated', 'animate__fadeIn');
+                            });
+
+                            // Tìm kiếm nhanh
+                            const searchInput = document.querySelector('input[name="searchString"]');
+                            if (searchInput) {
+                                searchInput.addEventListener('keyup', function(e) {
+                                    if (e.key === 'Enter') {
+                                        this.form.submit();
+                                    }
+                                });
+                            }
+                        });
+
+                        // Thêm hiệu ứng hover cho thẻ stat card
+                        const statCards = document.querySelectorAll('.stat-card');
+                        statCards.forEach(card => {
+                            card.addEventListener('mouseenter', function() {
+                                this.style.transform = 'translateY(-5px)';
+                            });
+
+                            card.addEventListener('mouseleave', function() {
+                                this.style.transform = 'translateY(0)';
+                            });
+                        });
+                    </script>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

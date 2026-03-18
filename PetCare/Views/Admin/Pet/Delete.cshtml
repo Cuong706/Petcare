@@ -1,0 +1,132 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Xóa thú cưng";
+}
+@model PetCare.Models.Pet
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Xác nhận xóa thú cưng</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-danger">
+                        <h5><i class="fas fa-exclamation-circle me-2"></i>Cảnh báo quan trọng!</h5>
+                        <p class="mb-0">
+                            Bạn sắp xóa một thú cưng khỏi hệ thống. Hành động này sẽ:
+                        </p>
+                        <ul class="mb-0 mt-2">
+                            <li>Xóa vĩnh viễn thông tin thú cưng</li>
+                            <li>Xóa tất cả lịch sử khám bệnh liên quan</li>
+                            <li>Không thể khôi phục sau khi xóa</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5>Thông tin thú cưng sẽ bị xóa:</h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row align-items-center mb-3">
+                                    <div class="col-auto">
+                                        <img src="@Model.ImageUrl" alt="@Model.Name"
+                                             style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+                                    </div>
+                                    <div class="col">
+                                        <h5 class="mb-1">@Model.Name</h5>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <span class="badge bg-primary">@Model.Type</span>
+                                            <span class="badge bg-secondary">@Model.Breed</span>
+                                            <span class="badge bg-info">@Model.Gender</span>
+                                            <span class="badge bg-dark">ID: @Model.PetId</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <small class="text-muted">Tuổi:</small>
+                                        <p>@(Model.Age?.ToString() ?? "-") tuổi</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <small class="text-muted">Cân nặng:</small>
+                                        <p>@(Model.Weight?.ToString("0.0") ?? "-") kg</p>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <small class="text-muted">Tình trạng sức khỏe:</small>
+                                        <p>
+                                            @if (Model.HealthStatus == "Tuyệt vời" || Model.HealthStatus == "Tốt")
+                                            {
+                                                <span class="badge bg-success">@Model.HealthStatus</span>
+                                            }
+                                            else if (Model.HealthStatus == "Bình thường")
+                                            {
+                                                <span class="badge bg-warning">@Model.HealthStatus</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">@Model.HealthStatus</span>
+                                            }
+                                        </p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <small class="text-muted">Ngày đăng ký:</small>
+                                        <p>@Model.RegistrationDate.ToString("dd/MM/yyyy")</p>
+                                    </div>
+                                </div>
+
+                                @if (!string.IsNullOrEmpty(Model.Description))
+                                {
+                                    <div class="mt-2">
+                                        <small class="text-muted">Mô tả:</small>
+                                        <p class="mb-0">@Model.Description</p>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <h6><i class="fas fa-lightbulb me-2"></i>Đề xuất thay thế</h6>
+                        <p class="mb-0">
+                            Thay vì xóa, bạn có thể <strong>vô hiệu hóa</strong> thú cưng để giữ lại lịch sử.
+                            <a href="@Url.Action("Edit", "Pet", new { id = Model.PetId })" class="alert-link">
+                                Chỉnh sửa thú cưng
+                            </a>
+                        </p>
+                    </div>
+
+                    <form asp-action="Delete" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="PetId" />
+
+                        <div class="mb-3">
+                            <label for="reason" class="form-label">Lý do xóa (không bắt buộc)</label>
+                            <textarea class="form-control" id="reason" name="reason" rows="2"
+                                      placeholder="Nhập lý do xóa..."></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="@Url.Action("Index", "Pet")" class="btn btn-secondary">
+                                <i class="fas fa-times me-2"></i>Hủy bỏ
+                            </a>
+                            <div>
+                                <a href="@Url.Action("Edit", "Pet", new { id = Model.PetId })"
+                                   class="btn btn-warning me-2">
+                                    <i class="fas fa-edit me-2"></i>Chỉnh sửa
+                                </a>
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fas fa-trash me-2"></i>Xác nhận xóa
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,137 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Xóa lịch hẹn";
+}
+@model PetCare.Models.Appointment
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Xác nhận xóa lịch hẹn</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <h5><i class="fas fa-exclamation-circle me-2"></i>Cảnh báo!</h5>
+                        <p class="mb-0">
+                            Bạn sắp xóa một lịch hẹn khỏi hệ thống. Hành động này sẽ:
+                        </p>
+                        <ul class="mb-0 mt-2">
+                            <li>Xóa vĩnh viễn thông tin lịch hẹn</li>
+                            <li>Không thể khôi phục sau khi xóa</li>
+                            <li>Không ảnh hưởng đến dữ liệu khách hàng và thú cưng</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5>Thông tin lịch hẹn sẽ bị xóa:</h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <small class="text-muted">Mã lịch hẹn:</small>
+                                        <p class="fs-5 fw-bold">#@Model.AppointmentId</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <small class="text-muted">Trạng thái:</small>
+                                        <p>
+                                            @switch (Model.Status)
+                                            {
+                                                case "Pending":
+                                                    <span class="badge bg-warning text-dark">Chờ xác nhận</span>
+                                                    break;
+                                                case "Confirmed":
+                                                    <span class="badge bg-primary">Đã xác nhận</span>
+                                                    break;
+                                                case "Completed":
+                                                    <span class="badge bg-success">Hoàn thành</span>
+                                                    break;
+                                                case "Cancelled":
+                                                    <span class="badge bg-danger">Đã hủy</span>
+                                                    break;
+                                            }
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <small class="text-muted">Ngày giờ:</small>
+                                        <p class="fw-bold">@Model.AppointmentDate.ToString("dd/MM/yyyy HH:mm")</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <small class="text-muted">Ngày tạo:</small>
+                                        <p>@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</p>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <small class="text-muted">Khách hàng:</small>
+                                        <p class="fw-bold">@Model.Customer?.FullName</p>
+                                        <small class="text-muted">@Model.Customer?.Phone</small>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">Thú cưng:</small>
+                                        <p class="fw-bold">@Model.Pet?.Name</p>
+                                        <small class="text-muted">@Model.Pet?.Type - @Model.Pet?.Breed</small>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">Dịch vụ:</small>
+                                        <p class="fw-bold">@Model.Service?.Name</p>
+                                        <small class="text-success fw-bold">@Model.Service?.Price.ToString("N0") đ</small>
+                                    </div>
+                                </div>
+
+                                @if (!string.IsNullOrEmpty(Model.Notes))
+                                {
+                                    <div class="mt-3">
+                                        <small class="text-muted">Ghi chú:</small>
+                                        <p class="fst-italic">@Model.Notes</p>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-light border">
+                        <h6><i class="fas fa-lightbulb me-2"></i>Đề xuất thay thế</h6>
+                        <p class="mb-0">
+                            Thay vì xóa, bạn có thể <strong>hủy lịch hẹn</strong> để giữ lại lịch sử.
+                            <a href="@Url.Action("Details", "Appointment", new { id = Model.AppointmentId })" class="alert-link">
+                                Quay lại chi tiết lịch hẹn
+                            </a>
+                        </p>
+                    </div>
+
+                    <form asp-action="Delete" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="AppointmentId" />
+
+                        <div class="mb-3">
+                            <label for="reason" class="form-label">Lý do xóa (không bắt buộc)</label>
+                            <textarea class="form-control" id="reason" name="reason" rows="2"
+                                      placeholder="Nhập lý do xóa lịch hẹn..."></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="@Url.Action("Index", "Appointment")" class="btn btn-secondary">
+                                <i class="fas fa-times me-2"></i>Hủy bỏ
+                            </a>
+                            <div>
+                                <a href="@Url.Action("Details", "Appointment", new { id = Model.AppointmentId })"
+                                       class="btn btn-info me-2">
+                                    <i class="fas fa-eye me-2"></i>Xem chi tiết
+                                </a>
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fas fa-trash me-2"></i>Xác nhận xóa
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

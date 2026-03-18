@@ -1,0 +1,35 @@
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace PetCare.Models
+{
+    public class Appointment
+    {
+        [Key]
+        [Display(Name = "Mã lịch hẹn")]
+        public int AppointmentId { get; set; }
+
+        [Required]
+        [Display(Name = "Mã thú cưng")]
+        [ForeignKey("Pet")]
+        public int PetId { get; set; }
+
+        [Display(Name = "Mã khách hàng")]
+        public int? CustomerId { get; set; }
+
+        [Display(Name = "Ngày giờ lịch hẹn")]
+        public DateTime AppointmentDate { get; set; } = DateTime.Now;
+
+        [StringLength(500)]
+        [Display(Name = "Ghi chú")]
+        public string Notes { get; set; } = string.Empty;
+
+        [Display(Name = "Trạng thái")]
+        public string Status { get; set; } = "Pending";
+
+        // Navigation properties
+        public virtual Pet? Pet { get; set; }
+        public virtual Customer? Customer { get; set; }
+    }
+}

@@ -1,0 +1,210 @@
+﻿@model List<PetCare.Models.ViewModels.PopularServiceViewModel>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Thống kê dịch vụ phổ biến";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-star me-2"></i>Thống kê dịch vụ phổ biến</h2>
+        <div>
+            <a href="@Url.Action("Dashboard", "Report")" class="btn btn-outline-secondary me-2">
+                <i class="fas fa-arrow-left me-2"></i>Quay lại
+            </a>
+            <a href="@Url.Action("Revenue", "Report")" class="btn btn-primary">
+                <i class="fas fa-chart-line me-2"></i>Doanh thu
+            </a>
+        </div>
+    </div>
+
+    <!-- Bộ lọc -->
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Từ ngày</label>
+                    <input type="date" name="fromDate" class="form-control" value="@ViewBag.FromDate" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Đến ngày</label>
+                    <input type="date" name="toDate" class="form-control" value="@ViewBag.ToDate" />
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-petcare w-100">
+                        <i class="fas fa-filter me-2"></i>Lọc dữ liệu
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tổng quan -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="stat-card bg-success-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@ViewBag.TotalBookings</h3>
+                        <p class="mb-0">Tổng lượt đặt dịch vụ</p>
+                    </div>
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="stat-card bg-primary-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@ViewBag.TotalRevenue.ToString("N0") đ</h3>
+                        <p class="mb-0">Tổng doanh thu</p>
+                    </div>
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Biểu đồ phân bố -->
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Phân bố dịch vụ</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="servicePieChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top 5 dịch vụ -->
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-trophy me-2 text-warning"></i>Top 5 dịch vụ phổ biến</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.Top5Services != null && ViewBag.Top5Services.Count > 0)
+                    {
+                        <div class="list-group list-group-flush">
+                            @for (int i = 0; i < ViewBag.Top5Services.Count; i++)
+                            {
+                                var service = ViewBag.Top5Services[i];
+                                var rankClass = i switch
+                                {
+                                    0 => "bg-warning text-dark",
+                                    1 => "bg-secondary text-white",
+                                    2 => "bg-info text-white",
+                                    _ => "bg-light text-dark"
+                                };
+                                var icon = i switch
+                                {
+                                    0 => "fa-crown",
+                                    1 => "fa-medal",
+                                    2 => "fa-award",
+                                    _ => "fa-star"
+                                };
+
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                        <span class="badge @rankClass me-3" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas @icon"></i>
+                                        </span>
+                                        <div>
+                                            <h6 class="mb-0">@service.ServiceName</h6>
+                                            <small class="text-muted">@service.Price.ToString("N0") đ/lượt</small>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-success fs-6">@service.TotalBookings lượt</span>
+                                        <div class="small text-muted">@service.TotalRevenue.ToString("N0") đ</div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center text-muted py-4">
+                            <i class="fas fa-inbox fa-3x mb-3"></i>
+                            <p>Chưa có dữ liệu trong khoảng thờigian này</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biểu đồ so sánh -->
+    <div class="card shadow mb-4">
+        <div class="card-header bg-white">
+            <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>So sánh dịch vụ</h5>
+        </div>
+        <div class="card-body">
+            <canvas id="serviceBarChart" height="400"></canvas>
+        </div>
+    </div>
+
+    <!-- Bảng chi tiết -->
+    <div class="card shadow">
+        <div class="card-header bg-white">
+            <h5 class="mb-0"><i class="fas fa-table me-2"></i>Chi tiết thống kê dịch vụ</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Xếp hạng</th>
+                            <th>Tên dịch vụ</th>
+                            <th class="text-end">Giá</th>
+                            <th class="text-end">Số lượt đặt</th>
+                            <th class="text-end">Doanh thu</th>
+                            <th>Tỷ lệ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            var item = Model[i];
+                            <tr>
+                                <td>
+                                    @if (i < 3)
+                                    {
+                                        <span class="badge @(i == 0 ? "bg-warning" : i == 1 ? "bg-secondary" : "bg-info") fs-6">
+                                            <i class="fas fa-crown"></i> #@(i + 1)
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-light text-dark">#@(i + 1)</span>
+                                    }
+                                </td>
+                                <td><strong>@item.ServiceName</strong></td>
+                                <td class="text-end">@item.Price.ToString("N0") đ</td>
+                                <td class="text-end">
+                                    <span class="fw-bold text-primary">@item.TotalBookings</span>
+                                </td>
+                                <td class="text-end">
+                                    <span class="fw-bold text-success">@item.TotalRevenue.ToString("N0") đ</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="progress flex-grow-1" style="height: 20px;">
+                                            <div class="progress-bar @(item.Percentage > 30 ? "bg-success" : item.Percentage > 15 ? "bg-info" : "bg-secondary")"
+                                                 role="progressbar"
+                                                 style="width: @item.Percentage%"
+                                                 aria-valuenow="@item.Percentage"
+                                                 aria-valuemin="0"
+                                                 aria-valuemax="100">
+                                            </div>
+                                        </div>
+                                        <span class="ms-2 small">@item.Percentage.ToString("F1")%</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot class="table-group-divider">
+                        <tr class="table-primary fw-bold">
+                            <response clipped><NOTE>Result is longer than **10000 characters**, will be **truncated**.</NOTE>

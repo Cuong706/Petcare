@@ -1,0 +1,200 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Thêm thú cưng mới";
+}
+@model PetCare.Models.Pet
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-plus-circle me-2"></i>Thêm thú cưng mới</h2>
+        <a href="@Url.Action("Index", "Pet")" class="btn btn-petcare">
+            <i class="fas fa-arrow-left me-2"></i>Quay lại danh sách
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-paw me-2"></i>Thông tin thú cưng</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="Name" class="form-label"></label>
+                                    <input asp-for="Name" class="form-control" placeholder="Nhập tên thú cưng" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="Type" class="form-label"></label>
+                                    <select asp-for="Type" class="form-select">
+                                        <option value="">Chọn loại thú cưng</option>
+                                        @foreach (var type in ViewBag.PetTypes)
+                                        {
+                                            <option value="@type.Value">@type.Text</option>
+                                        }
+                                    </select>
+                                    <span asp-validation-for="Type" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="Breed" class="form-label"></label>
+                                    <input asp-for="Breed" class="form-control" placeholder="Ví dụ: Golden Retriever, Mèo Ba Tư..." />
+                                    <span asp-validation-for="Breed" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="Gender" class="form-label"></label>
+                                    <select asp-for="Gender" class="form-select">
+                                        <option value="">Chọn giới tính</option>
+                                        @foreach (var gender in ViewBag.PetGenders)
+                                        {
+                                            <option value="@gender.Value">@gender.Text</option>
+                                        }
+                                    </select>
+                                    <span asp-validation-for="Gender" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label asp-for="Age" class="form-label"></label>
+                                    <input asp-for="Age" class="form-control" type="number" min="0" max="100" placeholder="Tuổi" />
+                                    <span asp-validation-for="Age" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label asp-for="Weight" class="form-label"></label>
+                                    <div class="input-group">
+                                        <input asp-for="Weight" class="form-control" type="number" step="0.1" min="0.1" max="200" placeholder="Cân nặng" />
+                                        <span class="input-group-text">kg</span>
+                                    </div>
+                                    <span asp-validation-for="Weight" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label asp-for="OwnerId" class="form-label"></label>
+                                    <select asp-for="OwnerId" class="form-select">
+                                        <option value="">Chọn chủ sở hữu</option>
+                                        @foreach (var customer in ViewBag.Customers)
+                                        {
+                                            <option value="@customer.Value">@customer.Text</option>
+                                        }
+                                    </select>
+                                    <span asp-validation-for="OwnerId" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="HealthStatus" class="form-label"></label>
+                                    <select asp-for="HealthStatus" class="form-select">
+                                        <option value="">Chọn tình trạng sức khỏe</option>
+                                        @foreach (var status in ViewBag.HealthStatuses)
+                                        {
+                                            <option value="@status.Value">@status.Text</option>
+                                        }
+                                    </select>
+                                    <span asp-validation-for="HealthStatus" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="ImageUrl" class="form-label"></label>
+                                    <input asp-for="ImageUrl" class="form-control" placeholder="URL hình ảnh" />
+                                    <small class="text-muted">Ví dụ: /images/pets/dog.jpg</small>
+                                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-group">
+                                <label asp-for="Description" class="form-label"></label>
+                                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Mô tả về thú cưng"></textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-group">
+                                <label asp-for="SpecialNotes" class="form-label"></label>
+                                <textarea asp-for="SpecialNotes" class="form-control" rows="2" placeholder="Ghi chú đặc biệt (dị ứng, bệnh nền, ...)"></textarea>
+                                <span asp-validation-for="SpecialNotes" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input asp-for="IsActive" class="form-check-input" checked />
+                                <label asp-for="IsActive" class="form-check-label"></label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="submit" class="btn btn-petcare px-4">
+                                <i class="fas fa-save me-2"></i>Lưu thú cưng
+                            </button>
+                            <button type="reset" class="btn btn-outline-secondary">
+                                <i class="fas fa-redo me-2"></i>Nhập lại
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow mt-4">
+                <div class="card-body">
+                    <h6><i class="fas fa-lightbulb me-2 text-warning"></i>Mẹo nhập liệu</h6>
+                    <ul class="mb-0 text-muted">
+                        <li>Đảm bảo thông tin chủ sở hữu đã có trong hệ thống</li>
+                        <li>URL hình ảnh có thể sử dụng đường dẫn tương đối hoặc tuyệt đối</li>
+                        <li>Ghi chú đặc biệt giúp nhân viên chăm sóc tốt hơn</li>
+                        <li>Cập nhật tình trạng sức khỏe thường xuyên</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Tự động hiển thị preview hình ảnh
+        const imageUrlInput = document.querySelector('input[name="ImageUrl"]');
+        const imagePreview = document.createElement('div');
+        imagePreview.className = 'mt-2';
+        imageUrlInput.parentNode.appendChild(imagePreview);
+
+        imageUrlInput.addEventListener('input', function() {
+            if (this.value) {
+                imagePreview.innerHTML = `
+                    <small class="text-muted">Preview:</small>
+                    <div class="mt-1">
+                        <img src="${this.value}" alt="Preview"
+                             style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                `;
+            } else {
+                imagePreview.innerHTML = '';
+            }
+        });
+    </script>
+}

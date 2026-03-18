@@ -1,0 +1,96 @@
+@model List<Pet>
+@{
+    ViewData["Title"] = "Thú cưng của tôi";
+    Layout = "_ClientLayout";
+}
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="mb-0">
+                <i class="fas fa-dog text-primary me-2"></i>Thú cưng của tôi
+            </h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="@Url.Action("AddPet", "Client")" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>Thêm thú cưng mới
+            </a>
+        </div>
+    </div>
+
+    <!-- Pets Grid -->
+    @if (Model.Count > 0)
+    {
+        <div class="row">
+            @foreach (var pet in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <!-- Pet Image -->
+                        <div class="position-relative overflow-hidden" style="height: 200px; background: #f0f0f0;">
+                            <img src="@pet.ImageUrl" class="w-100 h-100 object-fit-cover" alt="@pet.Name" />
+                            <div class="position-absolute top-0 end-0 p-2">
+                                <span class="badge bg-primary">@pet.Type</span>
+                            </div>
+                        </div>
+
+                        <!-- Pet Info -->
+                        <div class="card-body">
+                            <h5 class="card-title mb-1">@pet.Name</h5>
+                            <p class="text-muted small mb-3">@pet.Breed</p>
+
+                            <div class="small mb-3">
+                                <div class="mb-2">
+                                    <i class="fas fa-venus-mars text-info me-2"></i>
+                                    <strong>Giới tính:</strong> @pet.Gender
+                                </div>
+                                @if (pet.Age.HasValue)
+                                {
+                                    <div class="mb-2">
+                                        <i class="fas fa-birthday-cake text-warning me-2"></i>
+                                        <strong>Tuổi:</strong> @pet.Age năm
+                                    </div>
+                                }
+                                @if (pet.Weight.HasValue)
+                                {
+                                    <div>
+                                        <i class="fas fa-weight text-success me-2"></i>
+                                        <strong>Cân nặng:</strong> @pet.Weight kg
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="card-footer bg-white border-top">
+                            <div class="btn-group w-100" role="group">
+                                <a href="@Url.Action("EditPet", "Client", new { id = pet.PetId })" 
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="@Url.Action("DeletePet", "Client", new { id = pet.PetId })" 
+                                   class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center py-5">
+            <i class="fas fa-info-circle fa-2x mb-3 d-block"></i>
+            <p class="mb-0">Bạn chưa có thú cưng nào. <a href="@Url.Action("AddPet", "Client")">Thêm thú cưng</a></p>
+        </div>
+    }
+</div>
+
+<style>
+    .object-fit-cover {
+        object-fit: cover;
+    }
+</style>

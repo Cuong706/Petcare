@@ -1,0 +1,220 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý lịch hẹn";
+}
+@model List<PetCare.Models.Appointment>
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-calendar-alt me-2"></i>Quản lý lịch hẹn</h2>
+        <a href="@Url.Action("Create", "Appointment")" class="btn btn-petcare">
+            <i class="fas fa-plus me-2"></i>Đặt lịch mới
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Thống kê -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stat-card bg-primary-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@Model.Count</h3>
+                        <p class="mb-0">Tổng lịch hẹn</p>
+                    </div>
+                    <i class="fas fa-calendar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card bg-warning-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@Model.Count(a => a.Status == "Pending")</h3>
+                        <p class="mb-0">Chờ xác nhận</p>
+                    </div>
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card bg-success-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@Model.Count(a => a.Status == "Confirmed" || a.Status == "Completed")</h3>
+                        <p class="mb-0">Đã xác nhận/Hoàn thành</p>
+                    </div>
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card bg-info-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@Model.Count(a => a.AppointmentDate.Date == DateTime.Today)</h3>
+                        <p class="mb-0">Hôm nay</p>
+                    </div>
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bộ lọc -->
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Từ ngày</label>
+                    <input type="date" name="fromDate" class="form-control" value="@Context.Request.Query["fromDate"]">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Đến ngày</label>
+                    <input type="date" name="toDate" class="form-control" value="@Context.Request.Query["toDate"]">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Trạng thái</label>
+                    <select name="status" class="form-select">
+                        <option value="">Tất cả</option>
+                        <option value="Pending" selected="@(Context.Request.Query["status"] == "Pending")">Chờ xác nhận</option>
+                        <option value="Confirmed" selected="@(Context.Request.Query["status"] == "Confirmed")">Đã xác nhận</option>
+                        <option value="Completed" selected="@(Context.Request.Query["status"] == "Completed")">Hoàn thành</option>
+                        <option value="Cancelled" selected="@(Context.Request.Query["status"] == "Cancelled")">Đã hủy</option>
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="submit" class="btn btn-petcare w-100">
+                        <i class="fas fa-filter me-2"></i>Lọc
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bảng danh sách -->
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Mã LH</th>
+                            <th>Ngày giờ</th>
+                            <th>Khách hàng</th>
+                            <th>Thú cưng</th>
+                            <th>Dịch vụ</th>
+                            <th>Giá</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.OrderByDescending(a => a.AppointmentDate))
+                        {
+                            <tr class="@(item.AppointmentDate.Date == DateTime.Today ? "table-warning" : "")">
+                                <td>#@item.AppointmentId</td>
+                                <td>
+                                    <div class="fw-bold">@item.AppointmentDate.ToString("dd/MM/yyyy")</div>
+                                    <small class="text-muted">@item.AppointmentDate.ToString("HH:mm")</small>
+                                </td>
+                                <td>
+                                    <div class="fw-bold">@item.Customer?.FullName</div>
+                                    <small class="text-muted">@item.Customer?.Phone</small>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="@item.Pet?.ImageUrl" alt="@item.Pet?.Name"
+                                             style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%; margin-right: 10px;"
+                                             onerror="this.src='/images/pets/default-pet.jpg'">
+                                        <div>
+                                            <div class="fw-bold">@item.Pet?.Name</div>
+                                            <small class="text-muted">@item.Pet?.Type</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="fw-bold">@item.Service?.Name</div>
+                                    <small class="text-muted">@item.Service?.Duration phút</small>
+                                </td>
+                                <td>
+                                    <span class="text-success fw-bold">@item.Service?.Price.ToString("N0") đ</span>
+                                </td>
+                                <td>
+                                    @switch (item.Status)
+                                    {
+                                        case "Pending":
+                                            <span class="badge bg-warning text-dark"><i class="fas fa-clock me-1"></i>Chờ xác nhận</span>
+                                            break;
+                                        case "Confirmed":
+                                            <span class="badge bg-primary"><i class="fas fa-check me-1"></i>Đã xác nhận</span>
+                                            break;
+                                        case "Completed":
+                                            <span class="badge bg-success"><i class="fas fa-check-double me-1"></i>Hoàn thành</span>
+                                            break;
+                                        case "Cancelled":
+                                            <span class="badge bg-danger"><i class="fas fa-times me-1"></i>Đã hủy</span>
+                                            break;
+                                        default:
+                                            <span class="badge bg-secondary">@item.Status</span>
+                                            break;
+                                    }
+                                </td>
+                                <td class="action-buttons">
+                                    <a href="@Url.Action("Details", "Appointment", new { id = item.AppointmentId })"
+                                           class="btn btn-sm btn-info" title="Chi tiết">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="@Url.Action("Edit", "Appointment", new { id = item.AppointmentId })"
+                                           class="btn btn-sm btn-warning" title="Sửa">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    
+                                    @if (item.Status != "Completed" && item.Status != "Cancelled")
+                                    {
+                                        <form method="post" action="@Url.Action("UpdateStatus", "Appointment")" style="display:inline;">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.AppointmentId" />
+                                            <input type="hidden" name="status" value="Completed" />
+                                            <button type="submit" class="btn btn-sm btn-success" title="Hoàn thành"
+                                                    onclick="return confirm('Xác nhận hoàn thành lịch hẹn?')">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                    
+                                    <a href="@Url.Action("Delete", "Appointment", new { id = item.AppointmentId })"
+                                           class="btn btn-sm btn-danger" title="Xóa"
+                                           onclick="return confirm('Bạn có chắc muốn xóa lịch hẹn này?')">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Highlight row khi hover
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = '#f8f9fa';
+            });
+            row.addEventListener('mouseleave', function() {
+                this.style.backgroundColor = '';
+            });
+        });
+    </script>
+}

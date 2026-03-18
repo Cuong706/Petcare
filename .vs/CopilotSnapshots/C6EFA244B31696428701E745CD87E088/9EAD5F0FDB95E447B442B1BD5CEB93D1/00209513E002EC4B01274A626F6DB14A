@@ -1,0 +1,1066 @@
+﻿@{
+    Layout = "_Layout"; // Hoặc Layout = null nếu bạn muốn trang độc lập
+    ViewData["Title"] = "PetCare Pro - Chăm sóc thú cưng";
+}
+
+<!DOCTYPE html>
+<html lang="vi" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+
+    <!-- Bootstrap CSS (thay vì Tailwind) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .gradient-header {
+            background: linear-gradient(135deg, #a8e6cf 0%, #88d4ab 50%, #7bc89c 100%);
+        }
+
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #7bc89c 0%, #5bb67a 100%);
+            border: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+            .btn-primary-custom:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(91, 182, 122, 0.4);
+                color: white;
+            }
+
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .service-card:hover {
+                transform: translateY(-5px);
+            }
+
+        .pet-card:hover {
+            transform: scale(1.02);
+        }
+
+        .nav-link-custom {
+            position: relative;
+            color: white !important;
+            font-weight: 500;
+        }
+
+            .nav-link-custom::after {
+                content: '';
+                position: absolute;
+                bottom: -4px;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background: white;
+                transition: width 0.3s ease;
+            }
+
+            .nav-link-custom:hover::after,
+            .nav-link-custom.active::after {
+                width: 100%;
+            }
+
+        .page {
+            display: none;
+        }
+
+            .page.active {
+                display: block;
+            }
+
+        .mobile-menu {
+            display: none;
+        }
+
+            .mobile-menu.open {
+                display: flex;
+            }
+
+        /* Sửa keyframes với @@ */
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Wave decoration */
+        .wave-decoration {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            overflow: hidden;
+        }
+
+        /* Floating badges */
+        .floating-badge {
+            position: absolute;
+            z-index: 10;
+        }
+
+        /* Pet emoji styles */
+        .pet-emoji-large {
+            font-size: 4rem;
+        }
+
+        /* Health status badges */
+        .health-good {
+            background-color: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .health-normal {
+            background-color: #cfe2ff;
+            color: #084298;
+        }
+
+        .health-watch {
+            background-color: #fff3cd;
+            color: #664d03;
+        }
+
+        .health-treatment {
+            background-color: #f8d7da;
+            color: #842029;
+        }
+
+        /* Sửa media queries với @@ */
+        @@media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .mobile-menu {
+                flex-direction: column;
+                padding: 1rem 0;
+            }
+        }
+    </style>
+</head>
+<body class="h-100">
+    <!-- Header -->
+    <header class="gradient-header sticky-top py-3">
+        <nav class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <!-- Logo -->
+                <div class="d-flex align-items-center cursor-pointer" onclick="navigateTo('home')">
+                    <div class="bg-white rounded-circle p-2 me-3 shadow-sm">
+                        <i class="fas fa-paw text-success fs-4"></i>
+                    </div>
+                    <span id="logo-text" class="text-white fw-bold fs-4">PetCare Pro</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="d-none d-lg-flex align-items-center gap-4">
+                    <a href="#" class="nav-link-custom text-decoration-none active" data-page="home" onclick="navigateTo('home')">Trang chủ</a>
+                    <a href="#" class="nav-link-custom text-decoration-none" data-page="services" onclick="navigateTo('services')">Dịch vụ</a>
+                    <a href="#" class="nav-link-custom text-decoration-none" data-page="pets" onclick="navigateTo('pets')">Thú cưng của tôi</a>
+                    <a href="#" class="nav-link-custom text-decoration-none" data-page="appointments" onclick="navigateTo('appointments')">Lịch hẹn</a>
+                    <a href="#" class="nav-link-custom text-decoration-none" data-page="contact" onclick="navigateTo('contact')">Liên hệ</a>
+
+                    <!-- Nút đăng nhập -->
+                    <a href="@Url.Action("Login", "Account")" class="btn btn-light text-success fw-bold px-4 rounded-pill shadow-sm">
+                        <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="btn d-lg-none text-white p-2" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars fs-4"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu flex-column py-3 d-lg-none">
+                <a href="#" class="text-white py-2 text-decoration-none" onclick="navigateTo('home')">Trang chủ</a>
+                <a href="#" class="text-white py-2 text-decoration-none" onclick="navigateTo('services')">Dịch vụ</a>
+                <a href="#" class="text-white py-2 text-decoration-none" onclick="navigateTo('pets')">Thú cưng của tôi</a>
+                <a href="#" class="text-white py-2 text-decoration-none" onclick="navigateTo('appointments')">Lịch hẹn</a>
+                <a href="#" class="text-white py-2 text-decoration-none" onclick="navigateTo('contact')">Liên hệ</a>
+                <a href="@Url.Action("Login", "Account")" class="btn btn-light text-success fw-bold mt-3 rounded-pill">
+                    <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1">
+        <!-- Page: Home -->
+        <div id="page-home" class="page active">
+            <!-- Hero Section -->
+            <section class="position-relative overflow-hidden" style="background: linear-gradient(135deg, #f0f9ff 0%, #e6fffa 100%);">
+                <div class="container py-5 py-lg-6">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6 mb-5 mb-lg-0 animate-fade-in">
+                            <h1 id="hero-title" class="display-4 fw-bold text-dark mb-4">
+                                Chăm sóc thú cưng<br>
+                                <span class="text-success">như người thân</span>
+                            </h1>
+                            <p id="hero-subtitle" class="lead text-muted mb-4">
+                                Dịch vụ chăm sóc thú cưng chuyên nghiệp, tận tâm. Mang đến sức khỏe và hạnh phúc cho những người bạn bốn chân của bạn.
+                            </p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <button onclick="navigateTo('appointments')" class="btn btn-primary-custom btn-lg px-4 py-3 rounded-pill fw-bold d-flex align-items-center">
+                                    <span>Đặt lịch ngay</span>
+                                    <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                                <button onclick="navigateTo('services')" class="btn btn-outline-success btn-lg px-4 py-3 rounded-pill fw-bold">
+                                    Xem dịch vụ
+                                </button>
+                            </div>
+
+                            <!-- Nút đăng nhập nhanh -->
+                            <div class="mt-4 pt-3 border-top">
+                                <p class="text-muted mb-2">
+                                    <small>
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Đã có tài khoản?
+                                    </small>
+                                </p>
+                                <a href="@Url.Action("Login", "Account")" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập ngay
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 position-relative">
+                            <div class="bg-white rounded-4 p-4 p-lg-5 card-shadow position-relative animate-fade-in" style="animation-delay: 0.2s">
+                                <div class="text-center">
+                                    <div class="position-relative d-inline-block">
+                                        <i class="fas fa-dog text-warning fa-8x"></i>
+                                        <i class="fas fa-cat text-secondary fa-6x position-absolute" style="top: 20px; right: 20px;"></i>
+                                    </div>
+                                    <div class="mt-4">
+                                        <h4 class="fw-bold">Chăm sóc toàn diện</h4>
+                                        <p class="text-muted">Khám bệnh, spa, huấn luyện và nhiều hơn nữa</p>
+                                    </div>
+                                </div>
+
+                                <!-- Floating badges -->
+                                <div class="floating-badge top-0 end-0 mt-3 me-3">
+                                    <div class="bg-white rounded-3 p-3 card-shadow">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-star text-warning fa-2x me-2"></i>
+                                            <div>
+                                                <div class="fw-bold text-dark">4.9/5</div>
+                                                <small class="text-muted">500+ đánh giá</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="floating-badge bottom-0 start-0 mb-3 ms-3">
+                                    <div class="bg-success text-white rounded-3 p-3 card-shadow">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-paw fa-2x me-2"></i>
+                                            <div>
+                                                <div class="fw-bold">1000+</div>
+                                                <small>Thú cưng được chăm sóc</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wave decoration -->
+                <div class="wave-decoration">
+                    <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 50L48 45C96 40 192 30 288 35C384 40 480 60 576 65C672 70 768 60 864 50C960 40 1056 30 1152 35C1248 40 1344 60 1392 70L1440 80V100H0V50Z" fill="#f8f9fa" />
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Services Preview -->
+            <section class="py-5 py-lg-6">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <span class="text-success fw-bold text-uppercase small">Dịch vụ của chúng tôi</span>
+                        <h2 class="display-5 fw-bold text-dark mt-2">Dịch vụ chăm sóc toàn diện</h2>
+                        <p class="text-muted mt-3 mx-auto" style="max-width: 600px;">
+                            Từ khám sức khỏe định kỳ đến spa thư giãn, chúng tôi cung cấp mọi dịch vụ thú cưng cần
+                        </p>
+                    </div>
+
+                    <div class="row g-4">
+                        <!-- Service Card 1 -->
+                        <div class="col-md-6 col-lg-3">
+                            <div class="service-card bg-white rounded-3 p-4 card-shadow h-100 cursor-pointer" onclick="navigateTo('services')">
+                                <div class="bg-success bg-opacity-10 rounded-3 p-3 mb-3 text-center" style="width: 70px; height: 70px;">
+                                    <i class="fas fa-stethoscope text-success fa-2x"></i>
+                                </div>
+                                <h4 class="fw-bold text-dark mb-2">Khám sức khỏe</h4>
+                                <p class="text-muted small mb-3">Kiểm tra sức khỏe định kỳ, tiêm phòng và tư vấn dinh dưỡng</p>
+                                <div class="text-success fw-bold mt-auto">200.000đ</div>
+                            </div>
+                        </div>
+
+                        <!-- Service Card 2 -->
+                        <div class="col-md-6 col-lg-3">
+                            <div class="service-card bg-white rounded-3 p-4 card-shadow h-100 cursor-pointer" onclick="navigateTo('services')">
+                                <div class="bg-primary bg-opacity-10 rounded-3 p-3 mb-3 text-center" style="width: 70px; height: 70px;">
+                                    <i class="fas fa-bath text-primary fa-2x"></i>
+                                </div>
+                                <h4 class="fw-bold text-dark mb-2">Spa & Grooming</h4>
+                                <p class="text-muted small mb-3">Tắm, cắt tỉa lông, làm móng và chăm sóc da</p>
+                                <div class="text-success fw-bold mt-auto">150.000đ</div>
+                            </div>
+                        </div>
+
+                        <!-- Service Card 3 -->
+                        <div class="col-md-6 col-lg-3">
+                            <div class="service-card bg-white rounded-3 p-4 card-shadow h-100 cursor-pointer" onclick="navigateTo('services')">
+                                <div class="bg-purple bg-opacity-10 rounded-3 p-3 mb-3 text-center" style="width: 70px; height: 70px;">
+                                    <i class="fas fa-home text-purple fa-2x"></i>
+                                </div>
+                                <h4 class="fw-bold text-dark mb-2">Khách sạn thú cưng</h4>
+                                <p class="text-muted small mb-3">Lưu trú an toàn, thoải mái khi bạn vắng nhà</p>
+                                <div class="text-success fw-bold mt-auto">300.000đ/ngày</div>
+                            </div>
+                        </div>
+
+                        <!-- Service Card 4 -->
+                        <div class="col-md-6 col-lg-3">
+                            <div class="service-card bg-white rounded-3 p-4 card-shadow h-100 cursor-pointer" onclick="navigateTo('services')">
+                                <div class="bg-warning bg-opacity-10 rounded-3 p-3 mb-3 text-center" style="width: 70px; height: 70px;">
+                                    <i class="fas fa-graduation-cap text-warning fa-2x"></i>
+                                </div>
+                                <h4 class="fw-bold text-dark mb-2">Huấn luyện</h4>
+                                <p class="text-muted small mb-3">Đào tạo hành vi và kỹ năng cơ bản cho thú cưng</p>
+                                <div class="text-success fw-bold mt-auto">500.000đ/buổi</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Us -->
+            <section class="py-5 py-lg-6 bg-white">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <span class="text-success fw-bold text-uppercase small">Tại sao chọn chúng tôi</span>
+                        <h2 class="display-5 fw-bold text-dark mt-2">Cam kết của PetCare Pro</h2>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-4 text-center">
+                            <div class="bg-success bg-opacity-10 rounded-circle p-4 d-inline-flex align-items-center justify-content-center mb-4" style="width: 100px; height: 100px;">
+                                <i class="fas fa-user-md text-success fa-3x"></i>
+                            </div>
+                            <h4 class="fw-bold text-dark mb-3">Bác sĩ chuyên nghiệp</h4>
+                            <p class="text-muted">Đội ngũ bác sĩ thú y giàu kinh nghiệm, tận tâm với từng bệnh nhân</p>
+                        </div>
+
+                        <div class="col-md-4 text-center">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-4 d-inline-flex align-items-center justify-content-center mb-4" style="width: 100px; height: 100px;">
+                                <i class="fas fa-hospital text-primary fa-3x"></i>
+                            </div>
+                            <h4 class="fw-bold text-dark mb-3">Trang thiết bị hiện đại</h4>
+                            <p class="text-muted">Cơ sở vật chất tiên tiến, đảm bảo chẩn đoán và điều trị chính xác</p>
+                        </div>
+
+                        <div class="col-md-4 text-center">
+                            <div class="bg-danger bg-opacity-10 rounded-circle p-4 d-inline-flex align-items-center justify-content-center mb-4" style="width: 100px; height: 100px;">
+                                <i class="fas fa-heart text-danger fa-3x"></i>
+                            </div>
+                            <h4 class="fw-bold text-dark mb-3">Chăm sóc tận tình</h4>
+                            <p class="text-muted">Yêu thương và chăm sóc thú cưng như chính gia đình của mình</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Page: Services -->
+        <div id="page-services" class="page">
+            <section class="py-5 py-lg-6" style="background: linear-gradient(135deg, #f0f9ff 0%, #e6fffa 100%);">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <h1 class="display-4 fw-bold text-dark mb-3">Dịch vụ của chúng tôi</h1>
+                        <p class="text-muted lead">Chọn dịch vụ phù hợp cho thú cưng yêu quý của bạn</p>
+                    </div>
+
+                    <div class="row g-4">
+                        <!-- Service 1 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="service-card bg-white rounded-3 overflow-hidden card-shadow h-100">
+                                <div class="bg-success p-5 text-center">
+                                    <i class="fas fa-stethoscope text-white fa-4x"></i>
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="fw-bold text-dark mb-2">Khám sức khỏe tổng quát</h4>
+                                    <p class="text-muted small mb-3">Kiểm tra toàn diện sức khỏe, tiêm phòng đầy đủ, tư vấn dinh dưỡng và lối sống cho thú cưng.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="h4 fw-bold text-success mb-0">200.000đ</span>
+                                        <button onclick="bookService('Khám sức khỏe tổng quát')" class="btn btn-primary-custom btn-sm">
+                                            Đặt lịch
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 2 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="service-card bg-white rounded-3 overflow-hidden card-shadow h-100">
+                                <div class="bg-primary p-5 text-center">
+                                    <i class="fas fa-bath text-white fa-4x"></i>
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="fw-bold text-dark mb-2">Spa & Grooming</h4>
+                                    <p class="text-muted small mb-3">Tắm gội, cắt tỉa lông chuyên nghiệp, làm móng, vệ sinh tai và massage thư giãn.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="h4 fw-bold text-success mb-0">150.000đ</span>
+                                        <button onclick="bookService('Spa & Grooming')" class="btn btn-primary-custom btn-sm">
+                                            Đặt lịch
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 3 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="service-card bg-white rounded-3 overflow-hidden card-shadow h-100">
+                                <div class="bg-purple p-5 text-center">
+                                    <i class="fas fa-home text-white fa-4x"></i>
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="fw-bold text-dark mb-2">Khách sạn thú cưng</h4>
+                                    <p class="text-muted small mb-3">Lưu trú cao cấp với phòng riêng, chăm sóc 24/7, bữa ăn đầy đủ và vui chơi hàng ngày.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="h4 fw-bold text-success mb-0">300.000đ<small class="text-muted fw-normal">/ngày</small></span>
+                                        <button onclick="bookService('Khách sạn thú cưng')" class="btn btn-primary-custom btn-sm">
+                                            Đặt lịch
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Section -->
+                    <div class="mt-5 text-center">
+                        <p class="text-muted mb-3">Đăng nhập để đặt lịch nhanh hơn và quản lý dễ dàng hơn</p>
+                        <a href="@Url.Action("Login", "Account")" class="btn btn-success btn-lg px-5 rounded-pill">
+                            <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập ngay
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Page: My Pets -->
+        <div id="page-pets" class="page">
+            <section class="py-5 py-lg-6" style="background: linear-gradient(135deg, #f0f9ff 0%, #e6fffa 100%); min-height: 70vh;">
+                <div class="container">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5">
+                        <div>
+                            <h1 class="display-4 fw-bold text-dark mb-2">Thú cưng của tôi</h1>
+                            <p class="text-muted">Quản lý hồ sơ thú cưng yêu quý</p>
+                        </div>
+                        <button onclick="openPetModal()" class="btn btn-primary-custom btn-lg px-4 py-3 rounded-pill mt-3 mt-md-0">
+                            <i class="fas fa-plus me-2"></i>Thêm thú cưng
+                        </button>
+                    </div>
+
+                    <!-- Pets Container -->
+                    <div id="pets-container" class="row g-4">
+                        <!-- Pets sẽ được hiển thị ở đây -->
+                    </div>
+
+                    <!-- No Pets Message -->
+                    <div id="no-pets" class="text-center py-5 d-none">
+                        <div class="bg-light rounded-circle p-5 d-inline-flex align-items-center justify-content-center mb-4">
+                            <i class="fas fa-paw text-muted fa-5x"></i>
+                        </div>
+                        <h3 class="fw-bold text-dark mb-3">Chưa có thú cưng nào</h3>
+                        <p class="text-muted mb-4">Thêm thú cưng đầu tiên của bạn để bắt đầu quản lý</p>
+                        <button onclick="openPetModal()" class="btn btn-primary-custom btn-lg px-5 rounded-pill">
+                            <i class="fas fa-plus me-2"></i>Thêm thú cưng ngay
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Page: Appointments -->
+        <div id="page-appointments" class="page">
+            <section class="py-5 py-lg-6" style="background: linear-gradient(135deg, #f0f9ff 0%, #e6fffa 100%); min-height: 70vh;">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <h1 class="display-4 fw-bold text-dark mb-3">Đặt lịch hẹn</h1>
+                        <p class="text-muted lead">Chọn dịch vụ và thời gian phù hợp cho thú cưng</p>
+                    </div>
+
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="bg-white rounded-4 card-shadow p-4 p-lg-5">
+                                <form id="appointment-form" onsubmit="submitAppointment(event)">
+                                    <!-- Select Pet -->
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">
+                                            <i class="fas fa-paw me-2 text-success"></i>Chọn thú cưng
+                                        </label>
+                                        <select id="select-pet" class="form-control form-control-lg" required>
+                                            <option value="">-- Chọn thú cưng --</option>
+                                        </select>
+                                        <div id="no-pet-warning" class="text-warning small mt-2 d-none">
+                                            Bạn chưa có thú cưng nào. <a href="#" onclick="navigateTo('pets')" class="text-decoration-none fw-bold">Thêm thú cưng</a> trước khi đặt lịch.
+                                        </div>
+                                    </div>
+
+                                    <!-- Select Service -->
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">
+                                            <i class="fas fa-list me-2 text-success"></i>Chọn dịch vụ
+                                        </label>
+                                        <select id="select-service" class="form-control form-control-lg" required>
+                                            <option value="">-- Chọn dịch vụ --</option>
+                                            <option value="Khám sức khỏe tổng quát">Khám sức khỏe tổng quát - 200.000đ</option>
+                                            <option value="Spa & Grooming">Spa & Grooming - 150.000đ</option>
+                                            <option value="Khách sạn thú cưng">Khách sạn thú cưng - 300.000đ/ngày</option>
+                                            <option value="Huấn luyện cơ bản">Huấn luyện cơ bản - 500.000đ/buổi</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Date & Time -->
+                                    <div class="row mb-4">
+                                        <div class="col-md-6 mb-3 mb-md-0">
+                                            <label class="form-label fw-bold">
+                                                <i class="fas fa-calendar me-2 text-success"></i>Ngày hẹn
+                                            </label>
+                                            <input type="date" id="appointment-date" class="form-control form-control-lg" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold">
+                                                <i class="fas fa-clock me-2 text-success"></i>Giờ hẹn
+                                            </label>
+                                            <select id="appointment-time" class="form-control form-control-lg" required>
+                                                <option value="">-- Chọn giờ --</option>
+                                                <option value="08:00">08:00</option>
+                                                <option value="09:00">09:00</option>
+                                                <option value="10:00">10:00</option>
+                                                <option value="11:00">11:00</option>
+                                                <option value="14:00">14:00</option>
+                                                <option value="15:00">15:00</option>
+                                                <option value="16:00">16:00</option>
+                                                <option value="17:00">17:00</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Notes -->
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">
+                                            <i class="fas fa-edit me-2 text-success"></i>Ghi chú (tùy chọn)
+                                        </label>
+                                        <textarea id="appointment-notes" rows="3" class="form-control" placeholder="Mô tả triệu chứng, yêu cầu đặc biệt..."></textarea>
+                                    </div>
+
+                                    <!-- Submit Button -->
+                                    <div class="d-grid">
+                                        <button type="submit" id="submit-appointment-btn" class="btn btn-primary-custom btn-lg py-3 rounded-pill">
+                                            <i class="fas fa-check-circle me-2"></i>Xác nhận đặt lịch
+                                        </button>
+                                    </div>
+
+                                    <!-- Login Prompt -->
+                                    <div class="mt-4 text-center">
+                                        <p class="text-muted mb-0">
+                                            <small>
+                                                Để đặt lịch, vui lòng
+                                                <a href="@Url.Action("Login", "Account")" class="text-decoration-none fw-bold">đăng nhập</a>
+                                                hoặc
+                                                <a href="@Url.Action("Register", "Account")" class="text-decoration-none fw-bold">đăng ký tài khoản</a>
+                                            </small>
+                                        </p>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Page: Contact -->
+        <div id="page-contact" class="page">
+            <section class="py-5 py-lg-6" style="background: linear-gradient(135deg, #f0f9ff 0%, #e6fffa 100%); min-height: 70vh;">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <h1 class="display-4 fw-bold text-dark mb-3">Liên hệ với chúng tôi</h1>
+                        <p class="text-muted lead">Chúng tôi luôn sẵn sàng hỗ trợ bạn</p>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6 mb-4 mb-lg-0">
+                            <div class="bg-white rounded-4 card-shadow p-4 p-lg-5 h-100">
+                                <h3 class="fw-bold text-dark mb-4">Gửi tin nhắn</h3>
+                                <form onsubmit="submitContact(event)">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Họ và tên</label>
+                                        <input type="text" id="contact-name" class="form-control" required placeholder="Nguyễn Văn A">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Email</label>
+                                        <input type="email" id="contact-email" class="form-control" required placeholder="email@example.com">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Số điện thoại</label>
+                                        <input type="tel" id="contact-phone" class="form-control" placeholder="0123 456 789">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Nội dung</label>
+                                        <textarea id="contact-message" rows="4" class="form-control" required placeholder="Nội dung tin nhắn của bạn..."></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary-custom btn-lg w-100 py-3 rounded-pill">
+                                        <i class="fas fa-paper-plane me-2"></i>Gửi tin nhắn
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="bg-white rounded-4 card-shadow p-4 p-lg-5 h-100">
+                                <h3 class="fw-bold text-dark mb-4">Thông tin liên hệ</h3>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start">
+                                            <div class="bg-success bg-opacity-10 rounded-3 p-3 me-3">
+                                                <i class="fas fa-map-marker-alt text-success fa-lg"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Địa chỉ</h6>
+                                                <p id="contact-address" class="text-muted mb-0 small">123 Nguyễn Văn A, Quận 1, TP.HCM</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start">
+                                            <div class="bg-primary bg-opacity-10 rounded-3 p-3 me-3">
+                                                <i class="fas fa-phone text-primary fa-lg"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Điện thoại</h6>
+                                                <p id="contact-phone-display" class="text-muted mb-0 small">0123 456 789</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start">
+                                            <div class="bg-purple bg-opacity-10 rounded-3 p-3 me-3">
+                                                <i class="fas fa-envelope text-purple fa-lg"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Email</h6>
+                                                <p class="text-muted mb-0 small">contact@petcarepro.vn</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start">
+                                            <div class="bg-warning bg-opacity-10 rounded-3 p-3 me-3">
+                                                <i class="fas fa-clock text-warning fa-lg"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Giờ mở cửa</h6>
+                                                <p class="text-muted mb-0 small">8:00 - 18:00 (T2 - CN)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Map Placeholder -->
+                                <div class="mt-4">
+                                    <div class="bg-light rounded-3 overflow-hidden" style="height: 200px;">
+                                        <div class="h-100 d-flex flex-column align-items-center justify-content-center">
+                                            <div class="bg-success rounded-circle p-3 mb-3">
+                                                <i class="fas fa-map-marker-alt text-white fa-2x"></i>
+                                            </div>
+                                            <p class="fw-bold text-dark mb-1">PetCare Pro</p>
+                                            <p class="text-muted small">Google Maps Placeholder</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-success rounded-circle p-2 me-3">
+                            <i class="fas fa-paw text-white"></i>
+                        </div>
+                        <span id="footer-logo" class="fs-4 fw-bold">PetCare Pro</span>
+                    </div>
+                    <p class="text-light small opacity-75">
+                        Chăm sóc thú cưng như người thân. Dịch vụ chuyên nghiệp, tận tâm.
+                    </p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="text-white opacity-75"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white opacity-75"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white opacity-75"><i class="fab fa-tiktok fa-lg"></i></a>
+                        <a href="#" class="text-white opacity-75"><i class="fab fa-youtube fa-lg"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Dịch vụ</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" onclick="navigateTo('services')" class="text-light opacity-75 text-decoration-none small">Khám sức khỏe</a></li>
+                        <li class="mb-2"><a href="#" onclick="navigateTo('services')" class="text-light opacity-75 text-decoration-none small">Spa & Grooming</a></li>
+                        <li class="mb-2"><a href="#" onclick="navigateTo('services')" class="text-light opacity-75 text-decoration-none small">Khách sạn thú cưng</a></li>
+                        <li class="mb-2"><a href="#" onclick="navigateTo('services')" class="text-light opacity-75 text-decoration-none small">Huấn luyện</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Liên kết</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" onclick="navigateTo('home')" class="text-light opacity-75 text-decoration-none small">Trang chủ</a></li>
+                        <li class="mb-2"><a href="#" onclick="navigateTo('pets')" class="text-light opacity-75 text-decoration-none small">Thú cưng của tôi</a></li>
+                        <li class="mb-2"><a href="#" onclick="navigateTo('appointments')" class="text-light opacity-75 text-decoration-none small">Đặt lịch</a></li>
+                        <li class="mb-2"><a href="#" onclick="navigateTo('contact')" class="text-light opacity-75 text-decoration-none small">Liên hệ</a></li>
+                        <li class="mb-2">
+                            <a href="@Url.Action("Login", "Account")" class="text-warning text-decoration-none small">
+                                <i class="fas fa-sign-in-alt me-1"></i>Đăng nhập
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Liên hệ</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-map-marker-alt text-success me-2"></i>
+                            <span id="footer-address" class="small opacity-75">123 Nguyễn Văn A, Q1, TP.HCM</span>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-phone text-success me-2"></i>
+                            <span id="footer-phone" class="small opacity-75">0123 456 789</span>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-envelope text-success me-2"></i>
+                            <span class="small opacity-75">contact@petcarepro.vn</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="bg-light opacity-25 my-4">
+
+            <div class="text-center">
+                <p class="mb-0 small opacity-75">
+                    © 2024 PetCare Pro. Tất cả quyền được bảo lưu. |
+                    <a href="@Url.Action("Login", "Account")" class="text-warning text-decoration-none ms-1">Đăng nhập</a> |
+                    <a href="@Url.Action("Register", "Account")" class="text-warning text-decoration-none ms-1">Đăng ký</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // State management
+        let pets = [];
+        let appointments = [];
+        let currentPage = 'home';
+        let editingPetId = null;
+        let deleteTarget = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum date for appointment
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('appointment-date');
+            if (dateInput) {
+                dateInput.min = today;
+            }
+
+            // Load sample data (for demo)
+            loadSampleData();
+
+            // Initialize navigation
+            navigateTo('home');
+        });
+
+        // Load sample data for demonstration
+        function loadSampleData() {
+            pets = [
+                { id: 1, name: 'Miu', species: 'Mèo', age: '2 tuổi', health: 'Tốt' },
+                { id: 2, name: 'Lucky', species: 'Chó', age: '4 tuổi', health: 'Bình thường' }
+            ];
+
+            appointments = [
+                { id: 1, petName: 'Miu', service: 'Khám sức khỏe tổng quát', date: '2024-12-15', time: '10:00', notes: 'Kiểm tra định kỳ' },
+                { id: 2, petName: 'Lucky', service: 'Spa & Grooming', date: '2024-12-20', time: '14:00', notes: 'Cắt tỉa lông' }
+            ];
+
+            renderPets();
+            renderAppointments();
+            updatePetDropdown();
+        }
+
+        // Navigation
+        function navigateTo(page) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => {
+                p.classList.remove('active');
+            });
+
+            // Show selected page
+            const pageElement = document.getElementById(`page-${page}`);
+            if (pageElement) {
+                pageElement.classList.add('active');
+            }
+
+            // Update active nav link
+            document.querySelectorAll('.nav-link-custom').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === page) {
+                    link.classList.add('active');
+                }
+            });
+
+            currentPage = page;
+
+            // Close mobile menu
+            document.getElementById('mobile-menu').classList.remove('open');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('open');
+        }
+
+        // Pet functions
+        function getPetEmoji(species) {
+            const emojis = {
+                'Chó': '🐕',
+                'Mèo': '🐱',
+                'Hamster': '🐹',
+                'Thỏ': '🐰',
+                'Chim': '🐦'
+            };
+            return emojis[species] || '🐾';
+        }
+
+        function getHealthClass(health) {
+            const classes = {
+                'Tốt': 'health-good',
+                'Bình thường': 'health-normal',
+                'Cần theo dõi': 'health-watch',
+                'Đang điều trị': 'health-treatment'
+            };
+            return classes[health] || '';
+        }
+
+        function renderPets() {
+            const container = document.getElementById('pets-container');
+            const noPets = document.getElementById('no-pets');
+
+            if (!container || !noPets) return;
+
+            if (pets.length === 0) {
+                container.innerHTML = '';
+                noPets.classList.remove('d-none');
+                return;
+            }
+
+            noPets.classList.add('d-none');
+
+            container.innerHTML = pets.map(pet => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="pet-card bg-white rounded-3 card-shadow overflow-hidden h-100">
+                        <div class="bg-success bg-opacity-10 p-4 text-center" style="height: 150px;">
+                            <span class="pet-emoji-large">${getPetEmoji(pet.species)}</span>
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold text-dark mb-2">${pet.name}</h5>
+                            <div class="small text-muted mb-2">
+                                <div><span class="fw-medium">Loài:</span> ${pet.species}</div>
+                                <div><span class="fw-medium">Tuổi:</span> ${pet.age}</div>
+                                <div class="mt-2">
+                                    <span class="fw-medium me-2">Sức khỏe:</span>
+                                    <span class="badge ${getHealthClass(pet.health)} rounded-pill px-3 py-1">${pet.health}</span>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 mt-3">
+                                <button onclick="editPet(${pet.id})" class="btn btn-outline-primary btn-sm flex-grow-1">
+                                    <i class="fas fa-edit me-1"></i>Sửa
+                                </button>
+                                <button onclick="deletePet(${pet.id}, '${pet.name}')" class="btn btn-outline-danger btn-sm flex-grow-1">
+                                    <i class="fas fa-trash me-1"></i>Xóa
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updatePetDropdown() {
+            const select = document.getElementById('select-pet');
+            const warning = document.getElementById('no-pet-warning');
+
+            if (!select || !warning) return;
+
+            if (pets.length === 0) {
+                select.innerHTML = '<option value="">-- Chưa có thú cưng --</option>';
+                warning.classList.remove('d-none');
+            } else {
+                warning.classList.add('d-none');
+                select.innerHTML = '<option value="">-- Chọn thú cưng --</option>' +
+                    pets.map(pet => `<option value="${pet.id}">${getPetEmoji(pet.species)} ${pet.name}</option>`).join('');
+            }
+        }
+
+        function openPetModal(petId = null) {
+            // For demo purposes - you can implement modal logic here
+            alert('Chức năng thêm/sửa thú cưng sẽ được triển khai sau khi đăng nhập.');
+        }
+
+        function editPet(petId) {
+            openPetModal(petId);
+        }
+
+        function deletePet(petId, petName) {
+            if (confirm(`Bạn có chắc muốn xóa thú cưng "${petName}" không?`)) {
+                pets = pets.filter(p => p.id !== petId);
+                renderPets();
+                updatePetDropdown();
+                showToast(`Đã xóa thú cưng "${petName}"`);
+            }
+        }
+
+        // Appointment functions
+        function renderAppointments() {
+            const container = document.getElementById('appointments-list');
+            if (!container) return;
+
+            // This would be implemented with a proper appointments list
+        }
+
+        function bookService(serviceName) {
+            navigateTo('appointments');
+            setTimeout(() => {
+                const select = document.getElementById('select-service');
+                if (select) {
+                    select.value = serviceName;
+                }
+            }, 100);
+        }
+
+        function submitAppointment(e) {
+            e.preventDefault();
+
+            // Check if user is logged in (demo)
+            alert('Vui lòng đăng nhập để đặt lịch hẹn. Chuyển hướng đến trang đăng nhập...');
+            window.location.href = '@Url.Action("Login", "Account")';
+
+            return false;
+        }
+
+        // Contact form
+        function submitContact(e) {
+            e.preventDefault();
+            showToast('Đã gửi tin nhắn! Chúng tôi sẽ liên hệ sớm.');
+            e.target.reset();
+            return false;
+        }
+
+        // Toast notification
+        function showToast(message, type = 'success') {
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = 'position-fixed bottom-0 end-0 p-3';
+            toast.style.zIndex = '1050';
+
+            const toastInner = document.createElement('div');
+            toastInner.className = `toast show ${type === 'success' ? 'bg-success' : 'bg-danger'}`;
+            toastInner.setAttribute('role', 'alert');
+            toastInner.setAttribute('aria-live', 'assertive');
+            toastInner.setAttribute('aria-atomic', 'true');
+
+            toastInner.innerHTML = `
+                <div class="toast-header ${type === 'success' ? 'bg-success text-white' : 'bg-danger text-white'}">
+                    <strong class="me-auto">Thông báo</strong>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+                </div>
+                <div class="toast-body text-white">
+                    ${message}
+                </div>
+            `;
+
+            toast.appendChild(toastInner);
+            document.body.appendChild(toast);
+
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Initialize Bootstrap tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+</body>
+</html>

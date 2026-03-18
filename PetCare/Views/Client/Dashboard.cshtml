@@ -1,0 +1,137 @@
+@model Customer
+@{
+    ViewData["Title"] = "Bảng điều khiển";
+    Layout = "_ClientLayout";
+}
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h1 class="mb-3">
+                <i class="fas fa-tachometer-alt text-primary me-2"></i>Bảng điều khiển
+            </h1>
+            <p class="text-muted">Xin chào, <strong>@Model.FullName</strong></p>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-paw fa-2x text-primary mb-3"></i>
+                    <h3>@ViewBag.Pets?.Count ?? 0</h3>
+                    <p class="text-muted mb-0">Thú cưng của bạn</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-calendar-check fa-2x text-success mb-3"></i>
+                    <h3>@ViewBag.UpcomingCount ?? 0</h3>
+                    <p class="text-muted mb-0">Lịch hẹn sắp tới</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-phone fa-2x text-info mb-3"></i>
+                    <h3>@Model.Phone</h3>
+                    <p class="text-muted mb-0">Số điện thoại</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h5 class="mb-3">Hành động nhanh</h5>
+            <a href="@Url.Action("AddPet", "Client")" class="btn btn-primary me-2">
+                <i class="fas fa-plus me-2"></i>Thêm thú cưng
+            </a>
+            <a href="@Url.Action("BookAppointment", "Client")" class="btn btn-success me-2">
+                <i class="fas fa-calendar me-2"></i>Đặt lịch hẹn
+            </a>
+            <a href="@Url.Action("EditProfile", "Client")" class="btn btn-warning">
+                <i class="fas fa-edit me-2"></i>Chỉnh sửa hồ sơ
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Appointments -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-history me-2"></i>Lịch hẹn gần đây</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.Appointments?.Count > 0)
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Ngày hẹn</th>
+                                        <th>Thú cưng</th>
+                                        <th>Dịch vụ</th>
+                                        <th>Trạng thái</th>
+                                        <th>Hành động</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var apt in ViewBag.Appointments)
+                                    {
+                                        <tr>
+                                            <td>@apt.AppointmentDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                            <td>
+                                                <i class="fas fa-dog text-primary me-2"></i>
+                                                @apt.Pet?.Name
+                                            </td>
+                                            <td>@apt.Service?.Name</td>
+                                            <td>
+                                                @if (apt.Status == "Pending")
+                                                {
+                                                    <span class="badge bg-warning text-dark">Chờ xác nhận</span>
+                                                }
+                                                else if (apt.Status == "Confirmed")
+                                                {
+                                                    <span class="badge bg-info">Đã xác nhận</span>
+                                                }
+                                                else if (apt.Status == "Completed")
+                                                {
+                                                    <span class="badge bg-success">Hoàn thành</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">Đã hủy</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <a href="@Url.Action("AppointmentDetails", "Client", new { id = apt.AppointmentId })" 
+                                                   class="btn btn-sm btn-info">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info mb-0">
+                            <i class="fas fa-info-circle me-2"></i>Bạn chưa có lịch hẹn nào. 
+                            <a href="@Url.Action("BookAppointment", "Client")">Đặt lịch hẹn</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

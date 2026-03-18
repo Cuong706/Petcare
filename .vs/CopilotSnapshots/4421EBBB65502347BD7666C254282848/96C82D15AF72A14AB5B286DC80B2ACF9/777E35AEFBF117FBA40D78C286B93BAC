@@ -1,0 +1,78 @@
+﻿<!-- Views/Employee/Delete.cshtml -->
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Xóa nhân viên";
+}
+@model PetCare.Models.Employee
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Xác nhận xóa</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <h5><i class="fas fa-exclamation-circle me-2"></i>Cảnh báo!</h5>
+                        <p class="mb-0">Bạn sắp xóa một nhân viên. Hành động này không thể hoàn tác.</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5>Thông tin nhân viên sẽ bị xóa:</h5>
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                                         style="width: 50px; height: 50px; margin-right: 15px;">
+                                        @Model.Name.Substring(0, 1).ToUpper()
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">@Model.Name</h6>
+                                        <small class="text-muted">@Model.Position</small>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <small class="text-muted">Email:</small>
+                                        <p>@Model.Email</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <small class="text-muted">SĐT:</small>
+                                        <p>@Model.Phone</p>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <small class="text-muted">Ngày vào làm:</small>
+                                        <p>@Model.HireDate.ToString("dd/MM/yyyy")</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <small class="text-muted">Lương:</small>
+                                        <p>@Model.Salary.ToString("N0") đ</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="d-flex justify-content-between">
+                            <a href="@Url.Action("Index", "Employee")" class="btn btn-secondary">
+                                <i class="fas fa-times me-2"></i>Hủy bỏ
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-trash me-2"></i>Xác nhận xóa
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

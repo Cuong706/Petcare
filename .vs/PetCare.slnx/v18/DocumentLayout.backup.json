@@ -1,0 +1,1421 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\controllers\\reportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\controllers\\reportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\controllers\\customercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\controllers\\customercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\controllers\\clientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\controllers\\clientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\controllers\\appointmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\controllers\\appointmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\employee\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\employee\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\report\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\report\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\pet\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\pet\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\models\\appointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\models\\appointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\client\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\client\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\client\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\client\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\shared\\_clientlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\shared\\_clientlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\shared\\_layout.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\shared\\_layout.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\client\\mypets.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\client\\mypets.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\client\\myappointments.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\client\\myappointments.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\client\\editprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\client\\editprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\client\\editpet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\client\\editpet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\client\\deletepet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\client\\deletepet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\client\\bookappointment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\client\\bookappointment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\client\\appointmentdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\client\\appointmentdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\client\\addpet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\client\\addpet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\client\\_appointmentlistpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\client\\_appointmentlistpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\appointment\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\appointment\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\customer\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\customer\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\customer\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\customer\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\report\\revenue.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\report\\revenue.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\report\\porpularservices.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\report\\porpularservices.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\models\\viewmodels\\reportviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\models\\viewmodels\\reportviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\service\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\service\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\service\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\service\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\appointment\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\appointment\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\appointment\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\appointment\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\appointment\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\appointment\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\appointment\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\appointment\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\models\\service.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\models\\service.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\models\\pet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\models\\pet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\models\\enums.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\models\\enums.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\models\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\models\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\models\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\models\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\models\\viewmodels\\petcreateviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\models\\viewmodels\\petcreateviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\models\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\models\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\controllers\\servicecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\controllers\\servicecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\controllers\\petcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\controllers\\petcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\controllers\\petapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\controllers\\petapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\controllers\\employeecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\controllers\\employeecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\customer\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\customer\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\pet\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\pet\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\pet\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\pet\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\pet\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\pet\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\pet\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\pet\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\customer\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\customer\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\customer\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\customer\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\service\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\service\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\service\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\service\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\employee\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\employee\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\employee\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\employee\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\employee\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\employee\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\views\\admin\\employee\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\views\\admin\\employee\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260317105218_inti.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316211316_Init.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316210633_Inininini.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316210241_Ini.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316184617_AddAppointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316191610_Init.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316204438_AddEmployeeTable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\petcare.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\petcare.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\migrations\\20260317200124_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\migrations\\20260317200124_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|c:\\users\\tgdd\\downloads\\petcare1 (1)\\petcare1\\petcare\\petcare\\migrations\\20260317175956_init.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E0A4D7-F8C9-E571-56BF-BB38A1AB2F20}|PetCare\\PetCare.csproj|solutionrelative:petcare\\migrations\\20260317175956_init.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 1507,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\appsettings.json",
+              "RelativeDocumentMoniker": "PetCare\\appsettings.json",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\appsettings.json",
+              "RelativeToolTip": "PetCare\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-20T08:51:35.537Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 85,
+              "Title": "20260317200124_InitialCreate.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Migrations\\20260317200124_InitialCreate.cs",
+              "RelativeDocumentMoniker": "PetCare\\Migrations\\20260317200124_InitialCreate.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Migrations\\20260317200124_InitialCreate.cs",
+              "RelativeToolTip": "PetCare\\Migrations\\20260317200124_InitialCreate.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-17T20:01:24.284Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "_AppointmentListPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\_AppointmentListPartial.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Client\\_AppointmentListPartial.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\_AppointmentListPartial.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Client\\_AppointmentListPartial.cshtml",
+              "ViewState": "AgIAADUAAAAAAAAAAADwv1wAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T19:32:36.725Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "AppointmentDetails.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\AppointmentDetails.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Client\\AppointmentDetails.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\AppointmentDetails.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Client\\AppointmentDetails.cshtml",
+              "ViewState": "AgIAAI0AAAAAAAAAAADwv7QAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T19:30:17.273Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\User.cs",
+              "RelativeDocumentMoniker": "PetCare\\Models\\User.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\User.cs",
+              "RelativeToolTip": "PetCare\\Models\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-23T01:07:50.001Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Program.cs",
+              "RelativeDocumentMoniker": "PetCare\\Program.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Program.cs",
+              "RelativeToolTip": "PetCare\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGQAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T08:50:11.818Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "BookAppointment.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\BookAppointment.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Client\\BookAppointment.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\BookAppointment.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Client\\BookAppointment.cshtml",
+              "ViewState": "AgIAAFgAAAAAAAAAAADwv38AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T19:30:01.582Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "MyAppointments.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\MyAppointments.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Client\\MyAppointments.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\MyAppointments.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Client\\MyAppointments.cshtml",
+              "ViewState": "AgIAAB0AAAAAAAAAAADwv0QAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T19:29:48.741Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "DeletePet.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\DeletePet.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Client\\DeletePet.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\DeletePet.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Client\\DeletePet.cshtml",
+              "ViewState": "AgIAAAIAAAAAAAAAAADwvykAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T19:29:34.847Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "EditPet.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\EditPet.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Client\\EditPet.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\EditPet.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Client\\EditPet.cshtml",
+              "ViewState": "AgIAAD8AAAAAAAAAAADwv2YAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T19:29:26.918Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "AddPet.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\AddPet.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Client\\AddPet.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\AddPet.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Client\\AddPet.cshtml",
+              "ViewState": "AgIAAD0AAAAAAAAAAADwv2QAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T19:29:14.593Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "MyPets.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\MyPets.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Client\\MyPets.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\MyPets.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Client\\MyPets.cshtml",
+              "ViewState": "AgIAADkAAAAAAAAAAADwv2AAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T19:29:01.986Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "EditProfile.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\EditProfile.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Client\\EditProfile.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\EditProfile.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Client\\EditProfile.cshtml",
+              "ViewState": "AgIAADkAAAAAAAAAAADwv2AAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T19:28:50.54Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Profile.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\Profile.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Client\\Profile.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\Profile.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Client\\Profile.cshtml",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAowGEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T19:28:38.152Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Client\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Client\\Dashboard.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Client\\Dashboard.cshtml",
+              "ViewState": "AgIAAGIAAAAAAAAAAADwv4kAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T19:28:26.903Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ClientController.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\ClientController.cs",
+              "RelativeDocumentMoniker": "PetCare\\Controllers\\ClientController.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\ClientController.cs",
+              "RelativeToolTip": "PetCare\\Controllers\\ClientController.cs",
+              "ViewState": "AgIAAFIAAAAAAAAAAAAowGIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-17T19:28:08.125Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 86,
+              "Title": "20260317175956_init.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Migrations\\20260317175956_init.cs",
+              "RelativeDocumentMoniker": "PetCare\\Migrations\\20260317175956_init.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Migrations\\20260317175956_init.cs",
+              "RelativeToolTip": "PetCare\\Migrations\\20260317175956_init.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-17T17:59:57.091Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "PorpularServices.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Report\\PorpularServices.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Report\\PorpularServices.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Report\\PorpularServices.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Report\\PorpularServices.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T17:54:26.885Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "Revenue.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Report\\Revenue.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Report\\Revenue.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Report\\Revenue.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Report\\Revenue.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T17:51:54.513Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Report\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Report\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Report\\Dashboard.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Report\\Dashboard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMcAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T17:51:15.867Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Dashboard.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Dashboard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMYAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T17:47:06.131Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "ReportViewModels.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\ViewModels\\ReportViewModels.cs",
+              "RelativeDocumentMoniker": "PetCare\\Models\\ViewModels\\ReportViewModels.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\ViewModels\\ReportViewModels.cs",
+              "RelativeToolTip": "PetCare\\Models\\ViewModels\\ReportViewModels.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAABTAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-17T17:45:25.43Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ReportController.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\ReportController.cs",
+              "RelativeDocumentMoniker": "PetCare\\Controllers\\ReportController.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\ReportController.cs",
+              "RelativeToolTip": "PetCare\\Controllers\\ReportController.cs",
+              "ViewState": "AgIAAJEAAAAAAAAAAAAkwOsAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-17T17:43:30.337Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Customer\\Edit.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Customer\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Customer\\Edit.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Customer\\Edit.cshtml",
+              "ViewState": "AgIAADYAAAAAAAAAAAAYwKoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T14:38:37.996Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Customer\\Details.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Customer\\Details.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Customer\\Details.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Customer\\Details.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAANkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T14:38:16.798Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Customer\\Delete.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Customer\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Customer\\Delete.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Customer\\Delete.cshtml",
+              "ViewState": "AgIAAI0AAAAAAAAAAAAwwKQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T14:37:56.426Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Customer\\Create.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Customer\\Create.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Customer\\Create.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Customer\\Create.cshtml",
+              "ViewState": "AgIAAIIAAAAAAAAAAAAYwKIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T14:37:37.936Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Customer\\Index.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Customer\\Index.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Customer\\Index.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Customer\\Index.cshtml",
+              "ViewState": "AgIAAMMAAAAAAAAAAAAYwOQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T14:37:09.338Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Appointment\\Details.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Appointment\\Details.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Appointment\\Details.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Appointment\\Details.cshtml",
+              "ViewState": "AgIAADUBAAAAAAAAAAAqwEsBAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-17T14:27:05.384Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CustomerController.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\CustomerController.cs",
+              "RelativeDocumentMoniker": "PetCare\\Controllers\\CustomerController.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\CustomerController.cs",
+              "RelativeToolTip": "PetCare\\Controllers\\CustomerController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABoAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-17T14:24:30.824Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "20260317105218_inti.cs",
+              "DocumentMoniker": "C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260317105218_inti.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260317105218_inti.cs",
+              "ToolTip": "C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260317105218_inti.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260317105218_inti.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-17T10:52:18.855Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Service\\Delete.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Service\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Service\\Delete.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Service\\Delete.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAwwEoAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-16T23:20:30.345Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Service\\Create.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Service\\Create.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Service\\Create.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Service\\Create.cshtml",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAiwF4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-16T23:19:44.939Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Service\\Edit.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Service\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Service\\Edit.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Service\\Edit.cshtml",
+              "ViewState": "AgIAADgAAAAAAAAAAAAwwFUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-16T23:19:13.108Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Service\\Index.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Service\\Index.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Service\\Index.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Service\\Index.cshtml",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAAAH4AAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-16T23:17:50.902Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "ServiceController.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\ServiceController.cs",
+              "RelativeDocumentMoniker": "PetCare\\Controllers\\ServiceController.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\ServiceController.cs",
+              "RelativeToolTip": "PetCare\\Controllers\\ServiceController.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAwwHYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T23:16:57.489Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "Service.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\Service.cs",
+              "RelativeDocumentMoniker": "PetCare\\Models\\Service.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\Service.cs",
+              "RelativeToolTip": "PetCare\\Models\\Service.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAmwBkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T23:10:35.346Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "20260316211316_Init.cs",
+              "DocumentMoniker": "C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316211316_Init.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316211316_Init.cs",
+              "ToolTip": "C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316211316_Init.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316211316_Init.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T21:13:17.079Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 77,
+              "Title": "20260316210633_Inininini.cs",
+              "DocumentMoniker": "C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316210633_Inininini.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316210633_Inininini.cs",
+              "ToolTip": "C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316210633_Inininini.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316210633_Inininini.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T21:06:33.821Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 78,
+              "Title": "20260316210241_Ini.cs",
+              "DocumentMoniker": "C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316210241_Ini.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316210241_Ini.cs",
+              "ToolTip": "C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316210241_Ini.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316210241_Ini.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T21:02:41.58Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 81,
+              "Title": "20260316204438_AddEmployeeTable.cs",
+              "DocumentMoniker": "C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316204438_AddEmployeeTable.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316204438_AddEmployeeTable.cs",
+              "ToolTip": "C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316204438_AddEmployeeTable.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316204438_AddEmployeeTable.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T20:44:39.084Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 80,
+              "Title": "20260316191610_Init.cs",
+              "DocumentMoniker": "C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316191610_Init.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316191610_Init.cs",
+              "ToolTip": "C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316191610_Init.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316191610_Init.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T19:16:10.235Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-16T18:48:28.97Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 79,
+              "Title": "20260316184617_AddAppointment.cs",
+              "DocumentMoniker": "C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316184617_AddAppointment.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316184617_AddAppointment.cs",
+              "ToolTip": "C:\\Users\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316184617_AddAppointment.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\ngocp\\Downloads\\PetCare1\\PetCare\\PetCare\\Migrations\\20260316184617_AddAppointment.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T18:46:18.485Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Appointment.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\Appointment.cs",
+              "RelativeDocumentMoniker": "PetCare\\Models\\Appointment.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\Appointment.cs",
+              "RelativeToolTip": "PetCare\\Models\\Appointment.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAgwDAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T18:35:46.24Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Appointment\\Delete.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Appointment\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Appointment\\Delete.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Appointment\\Delete.cshtml",
+              "ViewState": "AgIAAGgAAAAAAAAAAAAAAIgAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-16T18:33:50.87Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Appointment\\Edit.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Appointment\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Appointment\\Edit.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Appointment\\Edit.cshtml",
+              "ViewState": "AgIAAK4AAAAAAAAAAAAAAM4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-16T18:33:25.287Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Appointment\\Create.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Appointment\\Create.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Appointment\\Create.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Appointment\\Create.cshtml",
+              "ViewState": "AgIAAL0AAAAAAAAAAAAAAN0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-16T18:33:02.073Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Appointment\\Index.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Appointment\\Index.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Appointment\\Index.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Appointment\\Index.cshtml",
+              "ViewState": "AgIAALsAAAAAAAAAAAAAANsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-16T18:32:17.977Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AppointmentController.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\AppointmentController.cs",
+              "RelativeDocumentMoniker": "PetCare\\Controllers\\AppointmentController.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\AppointmentController.cs",
+              "RelativeToolTip": "PetCare\\Controllers\\AppointmentController.cs",
+              "ViewState": "AgIAAKcAAAAAAAAAAAAAAOYAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T18:30:30.106Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "_Layout.cshtml.css",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Shared\\_Layout.cshtml.css",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Shared\\_Layout.cshtml.css",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Shared\\_Layout.cshtml.css",
+              "RelativeToolTip": "PetCare\\Views\\Shared\\_Layout.cshtml.css",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAuwDEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-01-28T11:54:09.097Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Home\\Privacy.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-28T08:59:58.506Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 82,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "PetCare\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\appsettings.Development.json",
+              "RelativeToolTip": "PetCare\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-28T08:59:38.197Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Employee\\Index.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Employee\\Index.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Employee\\Index.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Employee\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIsAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-20T08:47:02.084Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Employee\\Edit.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Employee\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Employee\\Edit.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Employee\\Edit.cshtml",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAwwGQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-20T09:00:30.254Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Dashboard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC4AAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-23T00:53:52.299Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEICAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-23T02:21:12.129Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAAO4BAAAAAAAAAAAAAAkCAABhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-23T02:22:04.373Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAWwEsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-27T13:28:54.638Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAANgDAAAAAAAAAADwv/8DAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-20T08:48:09.693Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAANIAAAAAAAAAAAAowO0AAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-20T08:44:33.233Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "_ClientLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Shared\\_ClientLayout.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Shared\\_ClientLayout.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Shared\\_ClientLayout.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Shared\\_ClientLayout.cshtml",
+              "ViewState": "AgIAAOcAAAAAAAAAAADwvw4BAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-20T08:44:53.806Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "PetCare\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "PetCare\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAFIAAAAAAAAAAAAwwHAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T09:04:05.345Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "EmployeeController.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\EmployeeController.cs",
+              "RelativeDocumentMoniker": "PetCare\\Controllers\\EmployeeController.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\EmployeeController.cs",
+              "RelativeToolTip": "PetCare\\Controllers\\EmployeeController.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAswE4AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T08:45:25.858Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "PetCare\\Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "PetCare\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-23T00:49:13.611Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "PetCare\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "PetCare\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAHcAAABeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-23T01:12:13.863Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Pet.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\Pet.cs",
+              "RelativeDocumentMoniker": "PetCare\\Models\\Pet.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\Pet.cs",
+              "RelativeToolTip": "PetCare\\Models\\Pet.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAwAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T10:08:24.44Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "PetApiController.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\PetApiController.cs",
+              "RelativeDocumentMoniker": "PetCare\\Controllers\\PetApiController.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\PetApiController.cs",
+              "RelativeToolTip": "PetCare\\Controllers\\PetApiController.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAA/wCQBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-23T02:15:28.341Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "PetCare\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "PetCare\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwBQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T08:48:34.016Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "PetController.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\PetController.cs",
+              "RelativeDocumentMoniker": "PetCare\\Controllers\\PetController.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Controllers\\PetController.cs",
+              "RelativeToolTip": "PetCare\\Controllers\\PetController.cs",
+              "ViewState": "AgIAAIQAAAAAAAAAAAAuwJgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-23T01:30:18.169Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "LoginViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\ViewModels\\LoginViewModel.cs",
+              "RelativeDocumentMoniker": "PetCare\\Models\\ViewModels\\LoginViewModel.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\ViewModels\\LoginViewModel.cs",
+              "RelativeToolTip": "PetCare\\Models\\ViewModels\\LoginViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-23T01:09:18.024Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "PetCreateViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\ViewModels\\PetCreateViewModel.cs",
+              "RelativeDocumentMoniker": "PetCare\\Models\\ViewModels\\PetCreateViewModel.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\ViewModels\\PetCreateViewModel.cs",
+              "RelativeToolTip": "PetCare\\Models\\ViewModels\\PetCreateViewModel.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAADIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T10:10:03.694Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "RegisterViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\ViewModels\\RegisterViewModel.cs",
+              "RelativeDocumentMoniker": "PetCare\\Models\\ViewModels\\RegisterViewModel.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\ViewModels\\RegisterViewModel.cs",
+              "RelativeToolTip": "PetCare\\Models\\ViewModels\\RegisterViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-23T01:10:05.357Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Customer.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\Customer.cs",
+              "RelativeDocumentMoniker": "PetCare\\Models\\Customer.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\Customer.cs",
+              "RelativeToolTip": "PetCare\\Models\\Customer.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAADcAAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T10:08:48.672Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "Employee.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\Employee.cs",
+              "RelativeDocumentMoniker": "PetCare\\Models\\Employee.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\Employee.cs",
+              "RelativeToolTip": "PetCare\\Models\\Employee.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAswDYAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T08:43:12.754Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "Enums.cs",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\Enums.cs",
+              "RelativeDocumentMoniker": "PetCare\\Models\\Enums.cs",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Models\\Enums.cs",
+              "RelativeToolTip": "PetCare\\Models\\Enums.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T10:09:24.144Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Pet\\Index.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Pet\\Index.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Pet\\Index.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Pet\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-21T10:10:56.49Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-23T03:28:18.246Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Employee\\Create.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Employee\\Create.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Employee\\Create.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Employee\\Create.cshtml",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAwwHEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-20T08:59:52.955Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Pet\\Delete.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Pet\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Pet\\Delete.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Pet\\Delete.cshtml",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAwwIMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-21T10:13:58.065Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Pet\\Create.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Pet\\Create.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Pet\\Create.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Pet\\Create.cshtml",
+              "ViewState": "AgIAAKoAAAAAAAAAAAAwwMcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-27T14:32:11.917Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 83,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "PetCare\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "PetCare\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAABoAAAAAAAAAAIBJwBwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-01-23T03:40:10.176Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Pet\\Edit.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Pet\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Pet\\Edit.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Pet\\Edit.cshtml",
+              "ViewState": "AgIAAL8AAAAAAAAAAAAwwNwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-21T10:13:27.046Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Pet\\Details.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Pet\\Details.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Pet\\Details.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Pet\\Details.cshtml",
+              "ViewState": "AgIAAHcAAAAAAAAAAAAwwJQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-21T10:11:25.36Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 84,
+              "Title": "PetCare",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\PetCare.csproj",
+              "RelativeDocumentMoniker": "PetCare\\PetCare.csproj",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\PetCare.csproj",
+              "RelativeToolTip": "PetCare\\PetCare.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-21T06:18:08.03Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Employee\\Details.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Employee\\Details.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Employee\\Details.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Employee\\Details.cshtml",
+              "ViewState": "AgIAAHsAAAAAAAAAAAAwwJgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-20T08:58:48.851Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Employee\\Delete.cshtml",
+              "RelativeDocumentMoniker": "PetCare\\Views\\Admin\\Employee\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\tgdd\\Downloads\\PetCare1 (1)\\PetCare1\\PetCare\\PetCare\\Views\\Admin\\Employee\\Delete.cshtml",
+              "RelativeToolTip": "PetCare\\Views\\Admin\\Employee\\Delete.cshtml",
+              "ViewState": "AgIAADAAAAAAAAAAAAAwwE0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-20T09:00:59.803Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 217,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

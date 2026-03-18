@@ -1,0 +1,147 @@
+﻿<!-- Views/Employee/Details.cshtml -->
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Chi tiết nhân viên";
+}
+@model PetCare.Models.Employee
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-user me-2"></i>Chi tiết nhân viên</h2>
+        <a href="@Url.Action("Index", "Employee")" class="btn btn-petcare">
+            <i class="fas fa-arrow-left me-2"></i>Quay lại
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-2">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                                 style="width: 80px; height: 80px; font-size: 2rem;">
+                                @Model.Name.Substring(0, 1).ToUpper()
+                            </div>
+                        </div>
+                        <div class="col-md-10">
+                            <h4 class="mb-1">@Model.Name</h4>
+                            <p class="text-muted mb-1">@Model.Position</p>
+                            <p class="text-muted mb-0">ID: @Model.Id</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Email</label>
+                                <p class="fs-5">@Model.Email</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Số điện thoại</label>
+                                <p class="fs-5">@Model.Phone</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Ngày vào làm</label>
+                                <p class="fs-5">@Model.HireDate.ToString("dd/MM/yyyy")</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Mức lương</label>
+                                <p class="fs-5">@Model.Salary.ToString("N0") đ</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Trạng thái</label>
+                                <p>
+                                    @if (Model.IsActive)
+                                    {
+                                        <span class="badge bg-success fs-6">Đang làm việc</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger fs-6">Đã nghỉ việc</span>
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Ngày tạo</label>
+                                <p class="fs-5">@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-end">
+                        <a href="@Url.Action("Edit", "Employee", new { id = Model.Id })"
+                           class="btn btn-warning me-2">
+                            <i class="fas fa-edit me-2"></i>Sửa
+                        </a>
+                        <a href="@Url.Action("Delete", "Employee", new { id = Model.Id })"
+                           class="btn btn-danger"
+                           onclick="return confirmDelete('@Model.Name')">
+                            <i class="fas fa-trash me-2"></i>Xóa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Thống kê</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <div class="display-6 text-primary">@Model.HireDate.ToString("MM/yyyy")</div>
+                        <small class="text-muted">Thời gian làm việc</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>Hiệu suất làm việc</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-success" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>Đánh giá khách hàng</span>
+                            <span>4.8/5</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-warning" style="width: 96%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h6><i class="fas fa-award me-2 text-warning"></i>Thành tích</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Nhân viên xuất sắc tháng 6/2023</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Hoàn thành 150+ ca khám</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Khách hàng đánh giá 5 sao</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

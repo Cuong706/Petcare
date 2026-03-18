@@ -1,0 +1,180 @@
+﻿@model Appointment
+@{
+    ViewData["Title"] = "Chi tiết lịch hẹn";
+    Layout = "_ClientLayout";
+}
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-calendar-alt me-2"></i>Chi tiết lịch hẹn
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <!-- Status Badge -->
+                    <div class="mb-4">
+                        @if (Model.Status == "Pending")
+                        {
+                            <span class="badge bg-warning text-dark">
+                                <i class="fas fa-clock me-1"></i>Chờ xác nhận
+                            </span>
+                        }
+                        else if (Model.Status == "Confirmed")
+                        {
+                            <span class="badge bg-info">
+                                <i class="fas fa-check me-1"></i>Đã xác nhận
+                            </span>
+                        }
+                        else if (Model.Status == "Completed")
+                        {
+                            <span class="badge bg-success">
+                                <i class="fas fa-check-double me-1"></i>Hoàn thành
+                            </span>
+                        }
+                        else if (Model.Status == "Cancelled")
+                        {
+                            <span class="badge bg-danger">
+                                <i class="fas fa-times me-1"></i>Đã hủy
+                            </span>
+                        }
+                    </div>
+
+                    <!-- Appointment Information -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="fw-bold text-muted small">Mã lịch hẹn</label>
+                                <p class="mb-0">@Model.AppointmentId</p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="fw-bold text-muted small">Ngày đặt</label>
+                                <p class="mb-0">@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="fw-bold text-muted small">Ngày hẹn</label>
+                                <p class="mb-0">@Model.AppointmentDate.ToString("dd/MM/yyyy HH:mm")</p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="fw-bold text-muted small">Thời gian từ nay</label>
+                                <p class="mb-0">
+                                    @{
+                                        var timeLeft = Model.AppointmentDate - DateTime.Now;
+                                        if (timeLeft.TotalDays > 0)
+                                        {
+                                            <text>@timeLeft.Days ngày @timeLeft.Hours giờ</text>
+                                        }
+                                        else if (timeLeft.TotalHours > 0)
+                                        {
+                                            <text>@timeLeft.Hours giờ @timeLeft.Minutes phút</text>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-danger">Lịch hẹn đã qua</span>
+                                        }
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <!-- Pet Information -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">
+                            <i class="fas fa-dog text-primary me-2"></i>Thông tin thú cưng
+                        </h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-2">
+                                    <label class="fw-bold text-muted small">Tên</label>
+                                    <p class="mb-0">@Model.Pet?.Name</p>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="fw-bold text-muted small">Loại</label>
+                                    <p class="mb-0">@Model.Pet?.Type</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-2">
+                                    <label class="fw-bold text-muted small">Giống</label>
+                                    <p class="mb-0">@(string.IsNullOrEmpty(Model.Pet?.Breed) ? "N/A" : Model.Pet.Breed)</p>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="fw-bold text-muted small">Giới tính</label>
+                                    <p class="mb-0">@Model.Pet?.Gender</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <!-- Service Information -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">
+                            <i class="fas fa-concierge-bell text-success me-2"></i>Thông tin dịch vụ
+                        </h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-2">
+                                    <label class="fw-bold text-muted small">Tên dịch vụ</label>
+                                    <p class="mb-0">@Model.Service?.Name</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-2">
+                                    <label class="fw-bold text-muted small">Giá</label>
+                                    <p class="mb-0 h5">
+                                        <strong class="text-primary">@Model.Service?.Price.ToString("#,##0") đ</strong>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        @if (!string.IsNullOrEmpty(Model.Service?.Description))
+                        {
+                            <div class="alert alert-info small mt-3 mb-0">
+                                <strong>Mô tả:</strong> @Model.Service.Description
+                            </div>
+                        }
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.Notes))
+                    {
+                        <hr />
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-2">
+                                <i class="fas fa-sticky-note text-warning me-2"></i>Ghi chú
+                            </h6>
+                            <p class="mb-0">@Model.Notes</p>
+                        </div>
+                    }
+
+                    <hr />
+
+                    <!-- Actions -->
+                    <div class="d-flex gap-2">
+                        <a href="@Url.Action("MyAppointments", "Client")" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Quay lại
+                        </a>
+                        @if (Model.Status != "Completed" && Model.Status != "Cancelled")
+                        {
+                            <form method="post" asp-action="CancelAppointment" asp-controller="Client" style="display:inline;"
+                                  onsubmit="return confirm('Bạn chắc chắn muốn hủy lịch hẹn này?');">
+                                <input type="hidden" name="id" value="@Model.AppointmentId" />
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fas fa-times me-2"></i>Hủy lịch hẹn
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

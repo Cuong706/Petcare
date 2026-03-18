@@ -1,0 +1,338 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Chi tiết lịch hẹn";
+}
+@model PetCare.Models.Appointment
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-calendar-alt me-2"></i>Chi tiết lịch hẹn #@Model.AppointmentId</h2>
+        <div>
+            <a href="@Url.Action("Edit", "Appointment", new { id = Model.AppointmentId })" class="btn btn-warning me-2">
+                <i class="fas fa-edit me-2"></i>Chỉnh sửa
+            </a>
+            <a href="@Url.Action("Index", "Appointment")" class="btn btn-petcare">
+                <i class="fas fa-arrow-left me-2"></i>Quay lại
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Thông tin chính -->
+        <div class="col-md-8">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Thông tin lịch hẹn</h5>
+                    @switch (Model.Status)
+                    {
+                        case "Pending":
+                            <span class="badge bg-warning text-dark fs-6"><i class="fas fa-clock me-1"></i>Chờ xác nhận</span>
+                            break;
+                        case "Confirmed":
+                            <span class="badge bg-primary fs-6"><i class="fas fa-check me-1"></i>Đã xác nhận</span>
+                            break;
+                        case "Completed":
+                            <span class="badge bg-success fs-6"><i class="fas fa-check-double me-1"></i>Hoàn thành</span>
+                            break;
+                        case "Cancelled":
+                            <span class="badge bg-danger fs-6"><i class="fas fa-times me-1"></i>Đã hủy</span>
+                            break;
+                    }
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-calendar text-primary fa-lg"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted">Ngày hẹn</small>
+                                    <h5 class="mb-0">@Model.AppointmentDate.ToString("dd/MM/yyyy")</h5>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-info bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-clock text-info fa-lg"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted">Giờ hẹn</small>
+                                    <h5 class="mb-0">@Model.AppointmentDate.ToString("HH:mm")</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-concierge-bell text-success fa-lg"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted">Dịch vụ</small>
+                                    <h5 class="mb-0">@Model.Service?.Name</h5>
+                                    <small class="text-success fw-bold">@Model.Service?.Price.ToString("N0") đ</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-warning bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-hourglass-half text-warning fa-lg"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted">Thời gian dự kiến</small>
+                                    <h5 class="mb-0">@Model.Service?.Duration phút</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.Notes))
+                    {
+                        <div class="alert alert-light border">
+                            <h6><i class="fas fa-sticky-note me-2"></i>Ghi chú</h6>
+                            <p class="mb-0">@Model.Notes</p>
+                        </div>
+                    }
+                </div>
+                <div class="card-footer">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1"></i>Tạo lúc: @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                    </small>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <!-- Timeline -->
+<div class="card shadow">
+    <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="fas fa-history me-2"></i>Lịch sử trạng thái</h5>
+    </div>
+    <div class="card-body">
+        <div class="timeline">
+            @* Bước 1: Tạo lịch hẹn - luôn hiển thị *@
+            <div class="timeline-item">
+                <div class="timeline-marker bg-success"></div>
+                <div class="timeline-content">
+                    <h6 class="mb-0">Tạo lịch hẹn</h6>
+                    <small class="text-muted">@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</small>
+                </div>
+            </div>
+
+            @* Nếu trạng thái là Cancelled - hiển thị đã hủy *@
+            @if (Model.Status == "Cancelled")
+            {
+                <div class="timeline-item">
+                    <div class="timeline-marker bg-danger"></div>
+                    <div class="timeline-content">
+                        <h6 class="mb-0 text-danger"><i class="fas fa-times-circle me-1"></i>Đã hủy lịch hẹn</h6>
+                        <small class="text-muted">--</small>
+                    </div>
+                </div>
+            }
+            else
+            {
+                @* Nếu không phải Cancelled, hiển thị các bước bình thường *@
+                
+                @* Bước 2: Xác nhận *@
+                @if (Model.Status == "Confirmed" || Model.Status == "Completed")
+                {
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-primary"></div>
+                        <div class="timeline-content">
+                            <h6 class="mb-0">Xác nhận lịch hẹn</h6>
+                            <small class="text-muted">--</small>
+                        </div>
+                    </div>
+                }
+                else if (Model.Status == "Pending")
+                {
+                    @* Nếu đang chờ, hiển thị bước xác nhận chưa hoàn thành *@
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-secondary"></div>
+                        <div class="timeline-content">
+                            <h6 class="mb-0 text-muted">Chờ xác nhận</h6>
+                            <small class="text-muted">Đang chờ xác nhận từ quản trị viên</small>
+                        </div>
+                    </div>
+                }
+
+                @* Bước 3: Hoàn thành *@
+                @if (Model.Status == "Completed")
+                {
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-success"></div>
+                        <div class="timeline-content">
+                            <h6 class="mb-0"><i class="fas fa-check-double me-1"></i>Hoàn thành dịch vụ</h6>
+                            <small class="text-muted">--</small>
+                        </div>
+                    </div>
+                }
+                else if (Model.Status == "Confirmed")
+                {
+                    @* Nếu đã xác nhận nhưng chưa hoàn thành *@
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-secondary"></div>
+                        <div class="timeline-content">
+                            <h6 class="mb-0 text-muted">Chờ hoàn thành</h6>
+                            <small class="text-muted">Dịch vụ đang được thực hiện</small>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+            <!-- Sidebar -->
+            <div class="col-md-4">
+                <!-- Thông tin khách hàng -->
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="fas fa-user me-2"></i>Khách hàng</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"
+                                 style="width: 50px; height: 50px; font-size: 1.5rem;">
+                                @Model.Customer?.FullName.Substring(0, 1).ToUpper()
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="mb-0">@Model.Customer?.FullName</h6>
+                                <small class="text-muted">ID: @Model.Customer?.CustomerId</small>
+                            </div>
+                        </div>
+                        <hr>
+                        <p class="mb-2"><i class="fas fa-phone me-2 text-primary"></i>@Model.Customer?.Phone</p>
+                        <p class="mb-2"><i class="fas fa-envelope me-2 text-primary"></i>@Model.Customer?.Email</p>
+                        <p class="mb-0"><i class="fas fa-map-marker-alt me-2 text-primary"></i>@Model.Customer?.Address</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="@Url.Action("Details", "Customer", new { id = Model.CustomerId })" class="btn btn-outline-primary btn-sm w-100">
+                            <i class="fas fa-eye me-2"></i>Xem chi tiết khách hàng
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Thông tin thú cưng -->
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="fas fa-paw me-2"></i>Thú cưng</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <img src="@Model.Pet?.ImageUrl" alt="@Model.Pet?.Name" 
+                             class="rounded-circle mb-3" 
+                             style="width: 100px; height: 100px; object-fit: cover;"
+                             onerror="this.src='/images/pets/default-pet.jpg'">
+                        <h5 class="mb-1">@Model.Pet?.Name</h5>
+                        <p class="text-muted mb-2">@Model.Pet?.Type - @Model.Pet?.Breed</p>
+                        <div class="d-flex justify-content-center gap-2 mb-3">
+                            <span class="badge bg-info">@Model.Pet?.Gender</span>
+                            <span class="badge bg-secondary">@Model.Pet?.Age tuổi</span>
+                        </div>
+                        <p class="mb-0">
+                            <small class="text-muted">Cân nặng: @(Model.Pet?.Weight?.ToString("0.0") ?? "-") kg</small>
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="@Url.Action("Details", "Pet", new { id = Model.PetId })" class="btn btn-outline-success btn-sm w-100">
+                            <i class="fas fa-eye me-2"></i>Xem hồ sơ thú cưng
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Thao tác nhanh -->
+                <div class="card shadow">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="fas fa-cog me-2"></i>Thao tác nhanh</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (Model.Status == "Pending")
+                        {
+                            <form method="post" action="@Url.Action("UpdateStatus", "Appointment")" class="mb-2">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@Model.AppointmentId" />
+                                <input type="hidden" name="status" value="Confirmed" />
+                                <button type="submit" class="btn btn-primary w-100 mb-2">
+                                    <i class="fas fa-check me-2"></i>Xác nhận lịch hẹn
+                                </button>
+                            </form>
+                        }
+                        
+                        @if (Model.Status == "Confirmed")
+                        {
+                            <form method="post" action="@Url.Action("UpdateStatus", "Appointment")" class="mb-2">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@Model.AppointmentId" />
+                                <input type="hidden" name="status" value="Completed" />
+                                <button type="submit" class="btn btn-success w-100 mb-2">
+                                    <i class="fas fa-check-double me-2"></i>Hoàn thành dịch vụ
+                                </button>
+                            </form>
+                        }
+
+                        @if (Model.Status != "Completed" && Model.Status != "Cancelled")
+                        {
+                            <form method="post" action="@Url.Action("UpdateStatus", "Appointment")" class="mb-2">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@Model.AppointmentId" />
+                                <input type="hidden" name="status" value="Cancelled" />
+                                <button type="submit" class="btn btn-outline-danger w-100"
+                                        onclick="return confirm('Bạn có chắc muốn hủy lịch hẹn này?')">
+                                    <i class="fas fa-times me-2"></i>Hủy lịch hẹn
+                                </button>
+                            </form>
+                        }
+
+                        <a href="@Url.Action("Delete", "Appointment", new { id = Model.AppointmentId })" 
+                           class="btn btn-outline-secondary w-100 mt-2"
+                           onclick="return confirm('Bạn có chắc muốn xóa lịch hẹn này?')">
+                            <i class="fas fa-trash me-2"></i>Xóa lịch hẹn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 10px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #e9ecef;
+    }
+    .timeline-item {
+        position: relative;
+        padding-bottom: 20px;
+    }
+    .timeline-marker {
+        position: absolute;
+        left: -25px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+    }
+    /* Timeline cho trạng thái hủy */
+    .timeline-item.cancelled .timeline-marker {
+        background-color: #dc3545 !important;
+        animation: pulse 2s infinite;
+    }
+    
+    @@keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
+        70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+    }
+</style>

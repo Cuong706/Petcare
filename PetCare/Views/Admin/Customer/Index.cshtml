@@ -1,0 +1,233 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý khách hàng";
+}
+@model List<PetCare.Models.Customer>
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-users me-2"></i>Quản lý khách hàng</h2>
+        <a href="@Url.Action("Create", "Customer")" class="btn btn-petcare">
+            <i class="fas fa-plus me-2"></i>Thêm khách hàng
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>@TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Thống kê -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stat-card bg-primary-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@Model.Count</h3>
+                        <p class="mb-0">Tổng khách hàng</p>
+                    </div>
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card bg-success-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@Model.Count(c => c.IsActive)</h3>
+                        <p class="mb-0">Đang hoạt động</p>
+                    </div>
+                    <i class="fas fa-user-check"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card bg-warning-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@Model.Count(c => !c.IsActive)</h3>
+                        <p class="mb-0">Tạm khóa</p>
+                    </div>
+                    <i class="fas fa-user-lock"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card bg-info-gradient">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">@Model.Sum(c => c.Pets?.Count ?? 0)</h3>
+                        <p class="mb-0">Tổng thú cưng</p>
+                    </div>
+                    <i class="fas fa-paw"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tìm kiếm -->
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                        <input type="text" name="searchString" class="form-control"
+                               placeholder="Tìm theo tên, SĐT, email..."
+                               value="@Context.Request.Query["searchString"]">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select name="status" class="form-select">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="active" selected="@(Context.Request.Query["status"] == "active")">Đang hoạt động</option>
+                        <option value="inactive" selected="@(Context.Request.Query["status"] == "inactive")">Tạm khóa</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-petcare w-100">
+                        <i class="fas fa-filter me-2"></i>Tìm kiếm
+                    </button>
+                </div>
+                <div class="col-md-2">
+                    <a href="@Url.Action("Index", "Customer")" class="btn btn-outline-secondary w-100">
+                        <i class="fas fa-redo"></i>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bảng danh sách -->
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Mã KH</th>
+                            <th>Họ tên</th>
+                            <th>Liên hệ</th>
+                            <th>Thú cưng</th>
+                            <th>Ngày đăng ký</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var customer in Model.OrderByDescending(c => c.RegistrationDate))
+                        {
+                            <tr>
+                                <td>#@customer.CustomerId</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                                             style="width: 40px; height: 40px; margin-right: 10px;">
+                                            @customer.FullName.Substring(0, 1).ToUpper()
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">@customer.FullName</div>
+                                            <small class="text-muted">@customer.IdentityNumber</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div><i class="fas fa-phone me-2 text-primary"></i>@customer.Phone</div>
+                                    <small class="text-muted"><i class="fas fa-envelope me-2"></i>@customer.Email</small>
+                                </td>
+                                <td>
+                                    @{
+                                        var petCount = customer.Pets?.Count ?? 0;
+                                    }
+                                    @if (petCount > 0)
+                                    {
+                                        <span class="badge bg-success">@petCount thú cưng</span>
+                                        <div class="small text-muted mt-1">
+                                            @string.Join(", ", customer.Pets?.Take(2).Select(p => p.Name) ?? Enumerable.Empty<string>())
+                                            @(petCount > 2 ? "..." : "")
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Chưa có</span>
+                                    }
+                                </td>
+                                <td>@customer.RegistrationDate.ToString("dd/MM/yyyy")</td>
+                                <td>
+                                    @if (customer.IsActive)
+                                    {
+                                        <span class="badge bg-success"><i class="fas fa-check-circle me-1"></i>Hoạt động</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger"><i class="fas fa-ban me-1"></i>Tạm khóa</span>
+                                    }
+                                </td>
+                                <td class="action-buttons">
+                                    <a href="@Url.Action("Details", "Customer", new { id = customer.CustomerId })"
+                                           class="btn btn-sm btn-info" title="Chi tiết">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="@Url.Action("Edit", "Customer", new { id = customer.CustomerId })"
+                                           class="btn btn-sm btn-warning" title="Sửa">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    
+                                    <form method="post" action="@Url.Action("ToggleActive", "Customer")" style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@customer.CustomerId" />
+                                        <button type="submit" class="btn btn-sm @(customer.IsActive ? "btn-secondary" : "btn-success")"
+                                                title="@(customer.IsActive ? "Khóa" : "Kích hoạt")"
+                                                onclick="return confirm('@(customer.IsActive ? "Khóa" : "Kích hoạt") tài khoản này?')">
+                                            <i class="fas @(customer.IsActive ? "fa-lock" : "fa-unlock")"></i>
+                                        </button>
+                                    </form>
+
+                                    <a href="@Url.Action("Delete", "Customer", new { id = customer.CustomerId })"
+                                           class="btn btn-sm btn-danger" title="Xóa"
+                                           onclick="return confirmDelete('@customer.FullName')">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function confirmDelete(name) {
+            return confirm(`Bạn có chắc chắn muốn xóa khách hàng "${name}"?\n\nLưu ý: Không thể xóa khách hàng đã có lịch hẹn.`);
+        }
+
+        // Hiệu ứng hover cho hàng
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = '#f8f9fa';
+            });
+            row.addEventListener('mouseleave', function() {
+                this.style.backgroundColor = '';
+            });
+        });
+    </script>
+}
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}

@@ -1,0 +1,163 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Thêm khách hàng mới";
+}
+@model PetCare.Models.Customer
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-user-plus me-2"></i>Thêm khách hàng mới</h2>
+        <a href="@Url.Action("Index", "Customer")" class="btn btn-petcare">
+            <i class="fas fa-arrow-left me-2"></i>Quay lại
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-id-card me-2"></i>Thông tin khách hàng</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="FullName" class="form-label fw-bold">
+                                        <i class="fas fa-user me-2 text-primary"></i>Họ và tên
+                                    </label>
+                                    <input asp-for="FullName" class="form-control" placeholder="Nhập họ tên đầy đủ" />
+                                    <span asp-validation-for="FullName" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="IdentityNumber" class="form-label fw-bold">
+                                        <i class="fas fa-id-card me-2 text-secondary"></i>CMND/CCCD
+                                    </label>
+                                    <input asp-for="IdentityNumber" class="form-control" placeholder="Số CMND/CCCD" />
+                                    <span asp-validation-for="IdentityNumber" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="Phone" class="form-label fw-bold">
+                                        <i class="fas fa-phone me-2 text-success"></i>Số điện thoại
+                                    </label>
+                                    <input asp-for="Phone" class="form-control" placeholder="0123 456 789" />
+                                    <span asp-validation-for="Phone" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="Email" class="form-label fw-bold">
+                                        <i class="fas fa-envelope me-2 text-info"></i>Email
+                                    </label>
+                                    <input asp-for="Email" type="email" class="form-control" placeholder="email@example.com" />
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="DateOfBirth" class="form-label fw-bold">
+                                        <i class="fas fa-birthday-cake me-2 text-warning"></i>Ngày sinh
+                                    </label>
+                                    <input asp-for="DateOfBirth" type="date" class="form-control" />
+                                    <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="Gender" class="form-label fw-bold">
+                                        <i class="fas fa-venus-mars me-2 text-purple"></i>Giới tính
+                                    </label>
+                                    <select asp-for="Gender" class="form-select">
+                                        <option value="Nam">Nam</option>
+                                        <option value="Nữ">Nữ</option>
+                                        <option value="Không xác định">Không xác định</option>
+                                    </select>
+                                    <span asp-validation-for="Gender" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-group">
+                                <label asp-for="Address" class="form-label fw-bold">
+                                    <i class="fas fa-map-marker-alt me-2 text-danger"></i>Địa chỉ
+                                </label>
+                                <textarea asp-for="Address" class="form-control" rows="2" placeholder="Địa chỉ liên hệ"></textarea>
+                                <span asp-validation-for="Address" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-group">
+                                <label asp-for="Notes" class="form-label fw-bold">
+                                    <i class="fas fa-sticky-note me-2 text-secondary"></i>Ghi chú
+                                </label>
+                                <textarea asp-for="Notes" class="form-control" rows="2" placeholder="Ghi chú về khách hàng (nếu có)"></textarea>
+                                <span asp-validation-for="Notes" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input asp-for="IsActive" class="form-check-input" checked />
+                                <label asp-for="IsActive" class="form-check-label">Kích hoạt tài khoản ngay</label>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <h6><i class="fas fa-info-circle me-2"></i>Lưu ý</h6>
+                            <ul class="mb-0">
+                                <li>Số điện thoại và Email phải là duy nhất trong hệ thống</li>
+                                <li>Sau khi tạo, bạn có thể thêm thú cưng cho khách hàng</li>
+                                <li>Khách hàng có thể đăng nhập bằng SĐT hoặc Email</li>
+                            </ul>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="submit" class="btn btn-petcare px-4">
+                                <i class="fas fa-save me-2"></i>Lưu khách hàng
+                            </button>
+                            <button type="reset" class="btn btn-outline-secondary">
+                                <i class="fas fa-redo me-2"></i>Nhập lại
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Validate số điện thoại
+        document.querySelector('input[name="Phone"]').addEventListener('blur', function() {
+            const phone = this.value.replace(/\s/g, '');
+            if (!/^[0-9]{10}$/.test(phone)) {
+                this.classList.add('is-invalid');
+                if (!this.nextElementSibling || !this.nextElementSibling.classList.contains('invalid-feedback')) {
+                    const feedback = document.createElement('div');
+                    feedback.className = 'invalid-feedback';
+                    feedback.textContent = 'Số điện thoại phải có 10 chữ số';
+                    this.parentNode.appendChild(feedback);
+                }
+            } else {
+                this.classList.remove('is-invalid');
+                this.value = phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
+            }
+        });
+    </script>
+}

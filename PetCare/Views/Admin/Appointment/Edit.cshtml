@@ -1,0 +1,207 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Chỉnh sửa lịch hẹn";
+}
+@model PetCare.Models.Appointment
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-edit me-2"></i>Chỉnh sửa lịch hẹn</h2>
+        <div>
+            <a href="@Url.Action("Details", "Appointment", new { id = Model.AppointmentId })" class="btn btn-info me-2">
+                <i class="fas fa-eye me-2"></i>Chi tiết
+            </a>
+            <a href="@Url.Action("Index", "Appointment")" class="btn btn-petcare">
+                <i class="fas fa-arrow-left me-2"></i>Quay lại
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-primary text-white rounded-circle p-3 me-3">
+                            <i class="fas fa-calendar-check fa-lg"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0">Lịch hẹn #@Model.AppointmentId</h5>
+                            <small class="text-muted">Tạo lúc: @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="AppointmentId" />
+                        <input type="hidden" asp-for="CreatedAt" />
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="CustomerId" class="form-label fw-bold">
+                                        <i class="fas fa-user me-2 text-primary"></i>Khách hàng
+                                    </label>
+                                    <select asp-for="CustomerId" class="form-select" id="customerSelect">
+                                        @foreach (var customer in ViewBag.Customers)
+                                        {
+                                            <option value="@customer.Value" selected="@(Model.CustomerId.ToString() == customer.Value)">
+                                                @customer.Text
+                                            </option>
+                                        }
+                                    </select>
+                                    <span asp-validation-for="CustomerId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="PetId" class="form-label fw-bold">
+                                        <i class="fas fa-paw me-2 text-success"></i>Thú cưng
+                                    </label>
+                                    <select asp-for="PetId" class="form-select" id="petSelect">
+                                        @foreach (var pet in ViewBag.Pets)
+                                        {
+                                            <option value="@pet.Value" selected="@(Model.PetId.ToString() == pet.Value)">
+                                                @pet.Text
+                                            </option>
+                                        }
+                                    </select>
+                                    <span asp-validation-for="PetId" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="ServiceId" class="form-label fw-bold">
+                                        <i class="fas fa-concierge-bell me-2 text-warning"></i>Dịch vụ
+                                    </label>
+                                    <select asp-for="ServiceId" class="form-select">
+                                        @foreach (var service in ViewBag.Services)
+                                        {
+                                            <option value="@service.Value" selected="@(Model.ServiceId.ToString() == service.Value)">
+                                                @service.Text
+                                            </option>
+                                        }
+                                    </select>
+                                    <span asp-validation-for="ServiceId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="Status" class="form-label fw-bold">
+                                        <i class="fas fa-tag me-2 text-info"></i>Trạng thái
+                                    </label>
+                                    <select asp-for="Status" class="form-select">
+                                        @foreach (var status in ViewBag.StatusList)
+                                        {
+                                            <option value="@status.Value" selected="@(Model.Status == status.Value)">
+                                                @status.Text
+                                            </option>
+                                        }
+                                    </select>
+                                    <span asp-validation-for="Status" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold">
+                                        <i class="fas fa-calendar me-2 text-info"></i>Ngày hẹn
+                                    </label>
+                                    <input type="date" name="AppointmentDate" class="form-control"
+                                           value="@Model.AppointmentDate.ToString("yyyy-MM-dd")" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold">
+                                        <i class="fas fa-clock me-2 text-info"></i>Giờ hẹn
+                                    </label>
+                                    <select name="AppointmentTime" class="form-select" required>
+                                        @{
+                                            var timeSlots = new[] { "08:00", "09:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00", "17:00" };
+                                            var currentTime = Model.AppointmentDate.ToString("HH:mm");
+                                        }
+                                        @foreach (var slot in timeSlots)
+                                        {
+                                            <option value="@slot" selected="@(slot == currentTime)">@slot</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-group">
+                                <label asp-for="Notes" class="form-label fw-bold">
+                                    <i class="fas fa-sticky-note me-2 text-secondary"></i>Ghi chú
+                                </label>
+                                <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                                <span asp-validation-for="Notes" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Thông tin hiện tại -->
+                        <div class="card bg-light mb-3">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="fas fa-info-circle me-2"></i>Thông tin hiện tại</h6>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <small class="text-muted">Khách hàng:</small>
+                                        <p class="mb-1 fw-bold">@Model.Customer?.FullName</p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">Thú cưng:</small>
+                                        <p class="mb-1 fw-bold">@Model.Pet?.Name</p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">Dịch vụ:</small>
+                                        <p class="mb-1 fw-bold">@Model.Service?.Name</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="submit" class="btn btn-petcare px-4">
+                                <i class="fas fa-save me-2"></i>Cập nhật
+                            </button>
+                            <a href="@Url.Action("Delete", "Appointment", new { id = Model.AppointmentId })"
+                                   class="btn btn-outline-danger"
+                                   onclick="return confirm('Bạn có chắc muốn xóa lịch hẹn này?')">
+                                <i class="fas fa-trash me-2"></i>Xóa
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Tương tự như Create - load pets khi đổi customer
+        document.getElementById('customerSelect').addEventListener('change', function() {
+            const customerId = this.value;
+            const petSelect = document.getElementById('petSelect');
+            const currentPetId = petSelect.value;
+            
+            fetch(`/Appointment/GetPetsByCustomer?customerId=${customerId}`)
+                .then(response => response.json())
+                .then(pets => {
+                    petSelect.innerHTML = '';
+                    pets.forEach(pet => {
+                        const selected = pet.petId.toString() === currentPetId ? 'selected' : '';
+                        petSelect.innerHTML += `<option value="${pet.petId}" ${selected}>${pet.name} (${pet.type} - ${pet.breed})</option>`;
+                    });
+                });
+        });
+    </script>
+}
